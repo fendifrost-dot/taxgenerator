@@ -174,8 +174,8 @@ export function values1040SC(
     ?? 'Design and consulting services';
   const owner = individual?.taxpayerName ?? input.owners[0]?.name ?? '';
   const ssnDigits = digitsOnly(individual?.taxpayerSSN ?? '');
-  const addrLine = input.homeAddress;
-  const cityZip = input.homeCityStateZip;
+  const addrLine = individual?.homeAddress ?? '';
+  const cityZip = individual?.homeCityStateZip ?? '';
   const oi = input.otherIncome.reduce((s, x) => s + x.amount, 0);
   const parts = scheduleCExpenseParts(input);
 
