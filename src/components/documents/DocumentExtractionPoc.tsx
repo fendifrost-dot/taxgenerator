@@ -1,5 +1,5 @@
 import { ChangeEvent, useMemo, useRef, useState } from 'react';
-import { callClaudeMessages } from '@/lib/anthropicProxy';
+import { callClaudeMessages, CLAUDE_SONNET_MODEL } from '@/lib/anthropicProxy';
 import { useTaxYear } from '@/contexts/TaxYearContext';
 import { useWorkflow } from '@/contexts/WorkflowContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -143,8 +143,13 @@ export function DocumentExtractionPoc() {
       setStatus('extracting');
       const t0 = Date.now();
       const payload = (await callClaudeMessages({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 8000,
+        model: CLAUDE_SONNET_MODEL,
+        // Sonnet 5.5 thinks by default and bills that against max_tokens, and
+        // its tokenizer is denser than Sonnet 4. Skip up-front thinking so
+        // this budget stays available for the extraction JSON.
+        max_tokens: 12000,
+        thinking: { type: 'between_tools' },
+        output_config: { effort: 'medium' },
         messages: [
           {
             role: 'user',

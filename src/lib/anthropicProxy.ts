@@ -15,10 +15,31 @@ import { supabase } from '@/integrations/supabase/client';
 
 /**
  * Centralized Claude model identifier. Update here to change the model used
- * by every caller (businessEntityBuilder, taxOptimizer, documentParser,
- * priorYearBuilder, etc.).
+ * by return-building callers (businessEntityBuilder, taxOptimizer,
+ * documentParser, priorYearBuilder). `claude-opus-4-6` is still a live
+ * Claude API alias.
  */
 export const CLAUDE_MODEL = 'claude-opus-4-6';
+
+/**
+ * Current Sonnet id for document extraction. The dated snapshot
+ * `claude-sonnet-4-20250514` was retired on 2026-06-15 and returns
+ * not_found_error.
+ */
+export const CLAUDE_SONNET_MODEL = 'claude-sonnet-5-5';
+
+/**
+ * Sonnet 5.5 thinks before answering unless this is set. `between_tools`
+ * is the supported way to skip that up-front thinking (`disabled` is a 400).
+ * It takes no other fields.
+ */
+export type ClaudeThinking =
+  | { type: 'adaptive'; display?: 'omitted' | 'summarized' }
+  | { type: 'between_tools' };
+
+export interface ClaudeOutputConfig {
+  effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
+}
 
 export interface ClaudeContentBlock {
   type: string;
@@ -43,11 +64,17 @@ export interface ClaudeMessagesRequest {
   max_tokens: number;
   system?: string;
   messages: unknown;
+  /**
+   * Sonnet 5.5 and Haiku 5.5 reject these with invalid_request_error.
+   * Leave them unset on those models.
+   */
   temperature?: number;
   top_p?: number;
   top_k?: number;
   stop_sequences?: string[];
   metadata?: Record<string, unknown>;
+  thinking?: ClaudeThinking;
+  output_config?: ClaudeOutputConfig;
 }
 
 export class AnthropicProxyError extends Error {
