@@ -10,13 +10,25 @@
  *   exposes the API key to every visitor of the site. This edge function
  *   keeps the key server-side and only forwards authenticated requests.
  *
- * Request (POST):
+ * Request (POST). `model` is required — this function does not default or
+ * rewrite it. Retired snapshots such as `claude-sonnet-4-20250514` return
+ * not_found_error from Anthropic. Current ids include `claude-sonnet-5-5`
+ * and `claude-haiku-5-5` (`claude-opus-4-6` is still a live alias).
  *   {
- *     "model":       "claude-opus-4-6",
- *     "max_tokens":  8192,
- *     "system":      "optional system prompt",
- *     "messages":    [{ role: "user", content: "..." }]
+ *     "model":         "claude-sonnet-5-5",
+ *     "max_tokens":    12000,
+ *     "thinking":      { "type": "between_tools" },
+ *     "output_config": { "effort": "medium" },
+ *     "system":        "optional system prompt",
+ *     "messages":      [{ "role": "user", "content": "..." }]
  *   }
+ *
+ * Sonnet 5.5 and Haiku 5.5 reject `temperature`, `top_p`, `top_k`, and
+ * `thinking.type: "enabled"` / `budget_tokens` with a 400. On Sonnet 5.5,
+ * omitting `thinking` turns adaptive thinking on, and those tokens count
+ * toward `max_tokens`. `thinking.type: "disabled"` is also a 400; use
+ * `"between_tools"` to skip up-front thinking. `between_tools` accepts no
+ * other fields (`display`, `budget_tokens`).
  *
  * The `messages` value may be a plain string or an array of content blocks
  * (text / image / document) - the proxy passes the body through verbatim.
@@ -59,6 +71,8 @@ interface MessagesRequest {
   top_k?: number;
   stop_sequences?: string[];
   metadata?: Record<string, unknown>;
+  thinking?: unknown;
+  output_config?: unknown;
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -140,6 +154,11 @@ serve(async (req: Request) => {
       top_k: body.top_k,
       stop_sequences: body.stop_sequences,
       metadata: body.metadata,
+      // Dropped by JSON.stringify when the caller omits them. Sonnet 5.5
+      // needs these forwarded; a whitelist that stops at sampling params
+      // would silently turn adaptive thinking back on.
+      thinking: body.thinking,
+      output_config: body.output_config,
     }),
   });
 
