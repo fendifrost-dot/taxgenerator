@@ -33,6 +33,7 @@ export type Database = {
           tax_year: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description: string
@@ -86,6 +87,7 @@ export type Database = {
           verification_status: string | null
           year_mismatch_confirmed: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           detected_tax_year?: number | null
@@ -127,6 +129,7 @@ export type Database = {
           type: string
           uploaded_at: string | null
         }
+        ComputedFields: never
         Insert: {
           business_purpose_note?: string | null
           created_at?: string | null
@@ -175,6 +178,7 @@ export type Database = {
           source_type: string
           tax_year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           discrepancy_amount?: number | null
@@ -229,6 +233,7 @@ export type Database = {
           tax_year: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           agreement_type?: string | null
           amount: number
@@ -280,6 +285,7 @@ export type Database = {
           tax_year: number
           total_expenses: number | null
         }
+        ComputedFields: never
         Insert: {
           category_breakdown?: Json | null
           created_at?: string | null
@@ -321,6 +327,7 @@ export type Database = {
           status: string | null
           tax_year_config_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           has_business_nexus?: boolean | null
@@ -363,6 +370,7 @@ export type Database = {
           version: number | null
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           finalized_at?: string | null
@@ -408,6 +416,7 @@ export type Database = {
           subcategory_id: string | null
           tax_year: number
         }
+        ComputedFields: never
         Insert: {
           amount: number
           business_purpose?: string | null
@@ -462,6 +471,7 @@ export type Database = {
           unresolved_counts: Json | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           blocked_reasons?: Json | null
           created_at?: string | null
@@ -510,12 +520,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -539,11 +549,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -564,11 +574,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -589,11 +599,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -606,11 +616,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
