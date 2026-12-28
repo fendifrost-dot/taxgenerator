@@ -739,6 +739,9 @@ def fill_1040(d):
     put('p2.L23', fmt(d['sch2_total']))  # Other taxes from Sch 2
     put('p2.L24', fmt(d['total_tax']))   # Total tax
     put('p2.L37', fmt(d['total_tax']))   # Amount you owe
+    if d.get('client_id') != 'pasta_pals' and OCCUPATION:
+        # 2024 signature-block "Your occupation" is f2_33_0.
+        page2.append((327.0, 305.0, str(OCCUPATION), 9))
 
     overlays = {0: make_overlay(612, 792, page1)}
     if page2:
@@ -939,6 +942,8 @@ def fill_1040sc(d):
     put('p1.L13', fmt(d['depreciation']), align='right', x_pad=2)
     put('p1.L15', fmt(d['insurance']), align='right', x_pad=2)
     put('p1.L17', fmt(d['legalProf']), align='right', x_pad=2)
+    if d.get('office'):
+        put('p1.L18', fmt(d['office']), align='right', x_pad=2)
 
     # Expenses RIGHT column
     put('p1.L20b', fmt(d['rent']), align='right', x_pad=2)

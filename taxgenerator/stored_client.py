@@ -20,6 +20,7 @@ BUSINESS_LINE = {
     'Legal, CPA & Professional Fees': 'legal_professional',
     'Business Insurance & Licenses': 'insurance',
     'Travel (Flights, Hotels, Rides)': 'travel',
+    'Office Supplies & Equipment': 'office',
 }
 
 # 100% business-use rows. Vehicle categories use actual costs on Schedule C
@@ -30,6 +31,7 @@ BUSINESS_100_LINE = {
     'Car & Gas (Fuel)': 'car_truck',
     'Vehicle Repairs, Oil & Tires': 'car_truck',
     'Auto Insurance, Tolls & Parking': 'car_truck',
+    'Office Supplies & Equipment': 'office',
 }
 
 
@@ -160,6 +162,14 @@ def config_from_stored(client, tax_return, year):
     if use_standard:
         apply_standard_mileage(schedule_c, year)
 
+    nested_sc = wf.get('schedule_c') if isinstance(wf.get('schedule_c'), dict) else {}
+    made_1099 = _yes_no(wf.get('made_payments_requiring_1099', nested_sc.get('made_payments_requiring_1099')))
+    filed_1099 = _yes_no(wf.get('filed_required_1099s', nested_sc.get('filed_required_1099s')))
+    if made_1099:
+        schedule_c['made_payments_requiring_1099'] = made_1099
+        if made_1099 == 'yes' and filed_1099:
+            schedule_c['filed_required_1099s'] = filed_1099
+
     birth_year = None
     date_of_birth = None
     dob = client.get('date_of_birth')
@@ -194,6 +204,12 @@ def config_from_stored(client, tax_return, year):
         },
         'schedule_c': {
             'principal_business': client.get('occupation') or '',
+            **({
+                'made_payments_requiring_1099': schedule_c['made_payments_requiring_1099']
+            } if schedule_c.get('made_payments_requiring_1099') else {}),
+            **({
+                'filed_required_1099s': schedule_c['filed_required_1099s']
+            } if schedule_c.get('filed_required_1099s') else {}),
         },
         'years': {int(year): {'schedule_c': schedule_c}},
         'illinois': {'exemption_persons': 1, 'county': county},
@@ -201,6 +217,13 @@ def config_from_stored(client, tax_return, year):
         '_source': 'cc_tax_store',
     }
     return validate_config(cfg)
+
+
+def _yes_no(value):
+    if value is None:
+        return None
+    text = str(value).strip().lower()
+    return text if text in ('yes', 'no') else None
 
 
 def apply_generation_ssn(cfg, ssn_file=None):

@@ -355,6 +355,9 @@ def fill_1040_2025(d):
     put_text('p2.L24',  fmt_money(d['total_tax']),  align='right', x_pad=2)
     # L25-26: payments = 0 (skip)
     put_text('p2.L37',  fmt_money(d['total_tax']),  align='right', x_pad=2)
+    if d.get('occupation'):
+        # 2025 signature-block "Your occupation" is f2_40_0.
+        page2.append((327.0, 131.0, str(d['occupation']), 9))
 
     # ── Build merged PDF ──
     return _merge_overlays(PDF_IN, {0: page1, 1: page2})

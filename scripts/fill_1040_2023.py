@@ -218,6 +218,9 @@ def fill_1040_2023(d):
     put_text('p2.L23', fmt_money(d['sch2_total']), align='right', x_pad=2)
     put_text('p2.L24', fmt_money(d['total_tax']), align='right', x_pad=2)
     put_text('p2.L37', fmt_money(d['total_tax']), align='right', x_pad=2)
+    if d.get('occupation'):
+        # 2023 signature-block "Your occupation".
+        page2.append((327.0, 305.0, str(d['occupation']), 9))
 
     return _merge_overlays(PDF_IN, {0: page1, 1: page2})
 
