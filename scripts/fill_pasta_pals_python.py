@@ -233,6 +233,8 @@ def debug_rect_draw(rect, label, color=(1, 0, 0)):
 # ─────────────────────────────────────────────────────────────────────────────
 LINE_MAPS = {
     # ── Form 1040 ───────────────────────────────────────────────────────────
+    # 2023 Form 1040 is filled by scripts/fill_1040_2023.py from its own
+    # widget registry. Schedule maps below were taken from 2023 printed labels.
     ('1040', 2024): {
         # Page 1 right column
         'p1.L8':  'f1_53_0',   # Additional income from Sch 1 line 10
@@ -273,6 +275,12 @@ LINE_MAPS = {
     },
 
     # ── Schedule 1 ──────────────────────────────────────────────────────────
+    ('1040s1', 2023): {
+        'p1.L3':  'f1_06_0',   # Business income (Sch C)
+        'p1.L10': 'f1_36_0',   # Additional income
+        'p2.L15': 'f2_05_0',   # Half-SE deduction
+        'p2.L26': 'f2_31_0',   # Total adjustments
+    },
     ('1040s1', 2024): {
         'p1.L1':  'f1_04_0',
         'p1.L3':  'f1_07_0',   # Business income (Sch C)
@@ -295,6 +303,11 @@ LINE_MAPS = {
     },
 
     # ── Schedule 2 ──────────────────────────────────────────────────────────
+    ('1040s2', 2023): {
+        'p1.L4':  'f1_06_0',   # SE tax
+        'p1.L11': 'f1_13_0',   # Additional Medicare Tax
+        'p2.L21': 'f2_25_0',   # Total other taxes
+    },
     ('1040s2', 2024): {
         'p1.L4':  'f1_14_0',   # SE tax
         'p1.L11': 'f1_21_0',   # Additional Medicare Tax
@@ -313,6 +326,17 @@ LINE_MAPS = {
     # Lines 7=addl med on wages, 8=SE earnings, 9=200K threshold,
     # 10=line 4 amount, 11=subtract 10 from 9, 12=excess SE over threshold,
     # 13=addl medicare on SE, 18=total addl medicare
+    ('8959', 2023): {
+        'p1.L4':  'f1_6_0',    # Add lines 1-3
+        'p1.L7':  'f1_9_0',
+        'p1.L8':  'f1_10_0',
+        'p1.L9':  'f1_11_0',
+        'p1.L10': 'f1_12_0',
+        'p1.L11': 'f1_13_0',
+        'p1.L12': 'f1_14_0',
+        'p1.L13': 'f1_15_0',
+        'p1.L18': 'f1_20_0',
+    },
     ('8959', 2024): {
         'p1.L4':  'f1_5_0',    # Add 1-3 = 0
         'p1.L7':  'f1_9_0',    # 0.9% × line 6 = 0
@@ -338,6 +362,19 @@ LINE_MAPS = {
 
     # ── Schedule SE ─────────────────────────────────────────────────────────
     # 2024 and 2025 use same leaf names per inspection
+    ('1040sse', 2023): {
+        'p1.L2':   'f1_5_0',
+        'p1.L3':   'f1_6_0',
+        'p1.L4a':  'f1_7_0',
+        'p1.L4c':  'f1_9_0',
+        'p1.L6':   'f1_12_0',
+        # L7 SS wage base is pre-printed ($160,200) — do not draw
+        'p1.L9':   'f1_18_0',
+        'p1.L10':  'f1_19_0',
+        'p1.L11':  'f1_20_0',
+        'p1.L12':  'f1_21_0',
+        'p1.L13':  'f1_22_0',
+    },
     ('1040sse', 2024): {
         'p1.L2':   'f1_5_0',    # Net profit Sch C
         'p1.L3':   'f1_6_0',    # Combine
@@ -367,6 +404,50 @@ LINE_MAPS = {
     # ── Schedule C ──────────────────────────────────────────────────────────
     # Sch C right-column money fields (X=475) for income lines 1-7 and
     # tentative profit lines on page 1. Verified by inspecting rects.
+    ('1040sc', 2023): {
+        'p1.NAME':  'f1_1_0',
+        'p1.PB':    'f1_3_0',
+        'p1.BIZ':   'f1_5_0',
+        'p1.ADDR':  'f1_7_0',
+        'p1.CSZ':   'f1_8_0',
+        'p1.L1':    'f1_10_0',
+        'p1.L2':    'f1_11_0',
+        'p1.L3':    'f1_12_0',
+        'p1.L4':    'f1_13_0',
+        'p1.L5':    'f1_14_0',
+        'p1.L6':    'f1_15_0',
+        'p1.L7':    'f1_16_0',
+        'p1.L8':    'f1_17_0',
+        'p1.L9':    'f1_18_0',
+        'p1.L10':   'f1_19_0',
+        'p1.L11':   'f1_20_0',
+        'p1.L12':   'f1_21_0',
+        'p1.L13':   'f1_22_0',
+        'p1.L14':   'f1_23_0',
+        'p1.L15':   'f1_24_0',
+        'p1.L16a':  'f1_25_0',
+        'p1.L16b':  'f1_26_0',
+        'p1.L17':   'f1_27_0',
+        'p1.L18':   'f1_28_0',
+        'p1.L19':   'f1_29_0',
+        'p1.L20a':  'f1_30_0',
+        'p1.L20b':  'f1_31_0',
+        'p1.L21':   'f1_32_0',
+        'p1.L22':   'f1_33_0',
+        'p1.L23':   'f1_34_0',
+        'p1.L24a':  'f1_35_0',
+        'p1.L24b':  'f1_36_0',
+        'p1.L25':   'f1_37_0',
+        'p1.L26':   'f1_38_0',
+        # 2023 printed labels: 27a = other expenses from line 48; 27b = energy.
+        'p1.L27a':  'f1_39_0',
+        'p1.L27b':  'f1_40_0',
+        'p1.L28':   'f1_41_0',
+        'p1.L29':   'f1_42_0',
+        'p1.L30':   'f1_45_0',
+        'p1.L31':   'f1_46_0',
+        'p2.L48':   'f2_33_0',
+    },
     ('1040sc', 2024): {
         # Header text (left/middle column)
         'p1.NAME':  'f1_1_0',  # Name proprietor
@@ -763,23 +844,52 @@ def fill_1040sc(d):
                 cx = start_x + cell_w * i + cell_w / 2
                 out.append((cx - 3, y_baseline, ch, 10))
         return out
-    page1 += comb_draws(446.4, 576.0, 9, 687.5, TAXPAYER_SSN)   # SSN comb
-    page1 += comb_draws(460.8, 547.2, 6, 663.5, NAICS_CODE)     # Box B
-    page1 += comb_draws(446.4, 576.0, 9, 638.5, EIN)            # Box D EIN
+    if yr == 2023:
+        def _comb_from_leaf(leaf, n_cells, value):
+            fld = fields.get(leaf)
+            if not fld:
+                return []
+            r = fld['rect']
+            return comb_draws(r[0], r[2], n_cells, baseline_for(r, 10), value)
 
-    # Checkboxes — F Cash, G Yes, then config-driven 1099 questions I & J.
-    # Columns: Yes x=517 / No x=553.  Rows: question I y=564, question J y=552.
-    page1.append((169, 599, 'X', 11))   # F Cash
-    page1.append((517, 588, 'X', 11))   # G Yes
-    if str(MADE_PAYMENTS_1099).lower() == 'yes':
-        page1.append((517, 564, 'X', 11))   # I Yes (made payments requiring 1099)
-        # Question J only applies when I = Yes
-        if str(FILED_1099S).lower() == 'yes':
-            page1.append((517, 552, 'X', 11))   # J Yes (filed required 1099s)
+        def _check_leaf(leaf):
+            fld = fields.get(leaf)
+            if not fld:
+                return
+            r = fld['rect']
+            page1.append((r[0] + 1, r[1] + 1, 'X', 11))
+
+        page1 += _comb_from_leaf('f1_2_0', 9, TAXPAYER_SSN)
+        page1 += _comb_from_leaf('f1_4_0', 6, NAICS_CODE)
+        page1 += _comb_from_leaf('f1_6_0', 9, EIN)
+        _check_leaf('c1_1_0')  # F Cash
+        _check_leaf('c1_2_0')  # G Yes
+        if str(MADE_PAYMENTS_1099).lower() == 'yes':
+            _check_leaf('c1_4_0')  # I Yes
+            if str(FILED_1099S).lower() == 'yes':
+                _check_leaf('c1_5_0')  # J Yes
+            else:
+                _check_leaf('c1_5_1')  # J No
         else:
-            page1.append((553, 552, 'X', 11))   # J No
+            _check_leaf('c1_4_1')  # I No
     else:
-        page1.append((553, 564, 'X', 11))   # I No — leave J blank (N/A)
+        page1 += comb_draws(446.4, 576.0, 9, 687.5, TAXPAYER_SSN)   # SSN comb
+        page1 += comb_draws(460.8, 547.2, 6, 663.5, NAICS_CODE)     # Box B
+        page1 += comb_draws(446.4, 576.0, 9, 638.5, EIN)            # Box D EIN
+
+        # Checkboxes — F Cash, G Yes, then config-driven 1099 questions I & J.
+        # Columns: Yes x=517 / No x=553.  Rows: question I y=564, question J y=552.
+        page1.append((169, 599, 'X', 11))   # F Cash
+        page1.append((517, 588, 'X', 11))   # G Yes
+        if str(MADE_PAYMENTS_1099).lower() == 'yes':
+            page1.append((517, 564, 'X', 11))   # I Yes (made payments requiring 1099)
+            # Question J only applies when I = Yes
+            if str(FILED_1099S).lower() == 'yes':
+                page1.append((517, 552, 'X', 11))   # J Yes (filed required 1099s)
+            else:
+                page1.append((553, 552, 'X', 11))   # J No
+        else:
+            page1.append((553, 564, 'X', 11))   # I No — leave J blank (N/A)
 
     # Income (right column)
     put('p1.L1', fmt(d['gross']), align='right', x_pad=2)
@@ -803,7 +913,12 @@ def fill_1040sc(d):
     put('p1.L24a', fmt(d['travel']), align='right', x_pad=2)
     put('p1.L24b', fmt(d['meals50']), align='right', x_pad=2)
     put('p1.L25', fmt(d['utilities']), align='right', x_pad=2)
-    put('p1.L27b', fmt(d['partV_total']), align='right', x_pad=2)
+    # 2023 prints other expenses on line 27a; later years used by this filler
+    # keep the existing 27b write so 2024 output stays frozen.
+    if yr == 2023:
+        put('p1.L27a', fmt(d['partV_total']), align='right', x_pad=2)
+    else:
+        put('p1.L27b', fmt(d['partV_total']), align='right', x_pad=2)
 
     # Totals
     put('p1.L28', fmt(d['total_expenses']), align='right', x_pad=2)
@@ -814,14 +929,18 @@ def fill_1040sc(d):
     p2_partv = [(k, fld['rect']) for k, fld in fields.items()
                 if fld.get('page') == 2 and 'PartVTable' in fld.get('id', '')
                 and fld.get('type') == 'text']
-    parv_items = [
-        ('Software & tech subscriptions', d['partV_software']),
-        ('Education / Conferences', d['partV_education']),
-        ('AnytimeMailbox AZ', d['partV_mailbox_az']),
-        ('AnytimeMailbox IL', d['partV_mailbox_il']),
-        ('Domain (Namecheap)', d['partV_domain']),
-        ('Misc / banking', d['partV_misc']),
-    ]
+    if yr == 2023 and d.get('partV_items'):
+        parv_items = [(it.get('description', ''), it.get('amount', 0))
+                      for it in d['partV_items']]
+    else:
+        parv_items = [
+            ('Software & tech subscriptions', d['partV_software']),
+            ('Education / Conferences', d['partV_education']),
+            ('AnytimeMailbox AZ', d['partV_mailbox_az']),
+            ('AnytimeMailbox IL', d['partV_mailbox_il']),
+            ('Domain (Namecheap)', d['partV_domain']),
+            ('Misc / banking', d['partV_misc']),
+        ]
     by_y = {}
     for k, r in p2_partv:
         kind = 'desc' if r[0] < 400 else 'amt'
@@ -841,7 +960,7 @@ def fill_1040sc(d):
     # Line 48 Total Other Expenses — for 2025 use the explicit map (f2_33_0
     # at Y=36, the bottom of page 2). For 2024 keep legacy heuristic search
     # to preserve frozen 2024 output.
-    if yr == 2025:
+    if yr in (2023, 2025):
         rect = get_rect('1040sc', yr, 'p2.L48')
         if rect is not None:
             txt = fmt(d['partV_total'])
@@ -939,7 +1058,12 @@ def fill_8959(d):
     put('p1.L9', fmt(d['threshold']))      # 200,000 threshold
     put('p1.L10', fmt_force(0))            # Line 4 amount (= 0)
     put('p1.L11', fmt(d['threshold']))     # Subtract 10 from 9
-    put('p1.L12', fmt(d['se_earn'] - d['threshold']))  # SE excess
+    # 2023 packets can fall under the Additional Medicare threshold. Do not print a
+    # negative excess. Leave the 2024/2025 write unchanged so frozen 2024 stays put.
+    if yr == 2023:
+        put('p1.L12', fmt(max(0, d['se_earn'] - d['threshold'])))
+    else:
+        put('p1.L12', fmt(d['se_earn'] - d['threshold']))  # SE excess
     put('p1.L13', fmt(d['addl_med']))      # 0.9% × Line 12
 
     # Part IV total

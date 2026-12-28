@@ -97,7 +97,18 @@ class DraftConfigTests(unittest.TestCase):
             ])
             self.assertEqual(rc, 2)
 
-    def test_cli_refuses_2023_packet_generation(self):
+    def test_cli_refuses_2023_packet_when_identity_is_incomplete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "draft.json"
+            path.write_text(json.dumps(DRAFT))
+            rc = main([
+                "--client", str(path),
+                "--year", "2023",
+                "--out", str(Path(tmp) / "out"),
+            ])
+            self.assertEqual(rc, 2)
+
+    def test_cli_generates_2023_packet_when_identity_is_complete(self):
         complete = {
             "client_id": "complete_example",
             "filer": {
@@ -112,17 +123,25 @@ class DraftConfigTests(unittest.TestCase):
                 "state": "IL",
                 "zip": "60601",
             },
-            "years": {"2023": {"schedule_c": {"gross_receipts": 0}}},
+            "schedule_c": {
+                "entity_name": "Example Co",
+                "principal_business": "Consulting",
+            },
+            "years": {"2023": {"schedule_c": {"gross_receipts": 1000, "supplies": 100}}},
         }
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "complete.json"
             path.write_text(json.dumps(complete))
+            out = Path(tmp) / "out"
             rc = main([
                 "--client", str(path),
                 "--year", "2023",
-                "--out", str(Path(tmp) / "out"),
+                "--out", str(out),
             ])
-            self.assertEqual(rc, 2)
+            self.assertEqual(rc, 0)
+            written = list(out.glob("*2023_RETURN.pdf"))
+            self.assertEqual(len(written), 1)
+            self.assertGreater(written[0].stat().st_size, 1000)
 
     def test_load_client_from_disk(self):
         repo = Path(__file__).resolve().parents[1]

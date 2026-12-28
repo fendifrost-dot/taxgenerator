@@ -1,0 +1,535 @@
+{
+  "form": "1040s2",
+  "year": 2023,
+  "pdfFilename": "1040s2_2023.pdf",
+  "fields": {
+    "form1_0_Page1_0_f1_01_0": {
+      "id": "form1[0].Page1[0].f1_01[0]",
+      "page": 1,
+      "rect": [
+        36.0,
+        684.0,
+        445.65,
+        696.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_01_0)"
+    },
+    "form1_0_Page1_0_f1_02_0": {
+      "id": "form1[0].Page1[0].f1_02[0]",
+      "page": 1,
+      "rect": [
+        447.4,
+        684.0,
+        576.0,
+        696.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_02_0)"
+    },
+    "form1_0_Page1_0_f1_03_0": {
+      "id": "form1[0].Page1[0].f1_03[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        648.0,
+        576.0,
+        660.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_03_0)"
+    },
+    "form1_0_Page1_0_f1_04_0": {
+      "id": "form1[0].Page1[0].f1_04[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        630.0,
+        576.0,
+        642.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_04_0)"
+    },
+    "form1_0_Page1_0_f1_05_0": {
+      "id": "form1[0].Page1[0].f1_05[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        612.0,
+        576.0,
+        624.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_05_0)"
+    },
+    "form1_0_Page1_0_f1_06_0": {
+      "id": "form1[0].Page1[0].f1_06[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        576.0,
+        576.0,
+        588.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_06_0)"
+    },
+    "form1_0_Page1_0_f1_07_0": {
+      "id": "form1[0].Page1[0].f1_07[0]",
+      "page": 1,
+      "rect": [
+        410.4,
+        546.001,
+        481.65,
+        558.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_07_0)"
+    },
+    "form1_0_Page1_0_f1_08_0": {
+      "id": "form1[0].Page1[0].f1_08[0]",
+      "page": 1,
+      "rect": [
+        410.4,
+        516.002,
+        481.65,
+        528.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_08_0)"
+    },
+    "form1_0_Page1_0_f1_09_0": {
+      "id": "form1[0].Page1[0].f1_09[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        497.999,
+        576.0,
+        509.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_09_0)"
+    },
+    "form1_0_Page1_0_Line8_ReadOrder_0_c1_1_0": {
+      "id": "form1[0].Page1[0].Line8_ReadOrder[0].c1_1[0]",
+      "page": 1,
+      "rect": [
+        459.8,
+        464.499,
+        470.8,
+        475.499
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (form1_0_Page1_0_Line8_ReadOrder_0_c1_1_0)"
+    },
+    "form1_0_Page1_0_f1_10_0": {
+      "id": "form1[0].Page1[0].f1_10[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        461.999,
+        576.0,
+        473.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_10_0)"
+    },
+    "form1_0_Page1_0_f1_11_0": {
+      "id": "form1[0].Page1[0].f1_11[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        443.999,
+        576.0,
+        455.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_11_0)"
+    },
+    "form1_0_Page1_0_f1_12_0": {
+      "id": "form1[0].Page1[0].f1_12[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        425.999,
+        576.0,
+        437.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_12_0)"
+    },
+    "form1_0_Page1_0_f1_13_0": {
+      "id": "form1[0].Page1[0].f1_13[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        407.999,
+        576.0,
+        419.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_13_0)"
+    },
+    "form1_0_Page1_0_f1_14_0": {
+      "id": "form1[0].Page1[0].f1_14[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        389.999,
+        576.0,
+        401.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_14_0)"
+    },
+    "form1_0_Page1_0_f1_15_0": {
+      "id": "form1[0].Page1[0].f1_15[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        360.0,
+        576.0,
+        371.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_15_0)"
+    },
+    "form1_0_Page1_0_f1_16_0": {
+      "id": "form1[0].Page1[0].f1_16[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        330.001,
+        576.0,
+        342.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_16_0)"
+    },
+    "form1_0_Page1_0_f1_17_0": {
+      "id": "form1[0].Page1[0].f1_17[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        300.002,
+        576.0,
+        312.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_17_0)"
+    },
+    "form1_0_Page1_0_f1_18_0": {
+      "id": "form1[0].Page1[0].f1_18[0]",
+      "page": 1,
+      "rect": [
+        504.0,
+        281.999,
+        576.0,
+        293.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page1_0_f1_18_0)"
+    },
+    "form1_0_Page2_0_Line17a_ReadOrder_0_f2_01_0": {
+      "id": "form1[0].Page2[0].Line17a_ReadOrder[0].f2_01[0]",
+      "page": 2,
+      "rect": [
+        64.8,
+        672.001,
+        381.6,
+        684.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_Line17a_ReadOrder_0_f2_01_0)"
+    },
+    "form1_0_Page2_0_f2_02_0": {
+      "id": "form1[0].Page2[0].f2_02[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        672.001,
+        481.65,
+        684.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_02_0)"
+    },
+    "form1_0_Page2_0_f2_03_0": {
+      "id": "form1[0].Page2[0].f2_03[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        642.002,
+        481.65,
+        654.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_03_0)"
+    },
+    "form1_0_Page2_0_f2_04_0": {
+      "id": "form1[0].Page2[0].f2_04[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        623.999,
+        481.65,
+        635.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_04_0)"
+    },
+    "form1_0_Page2_0_f2_05_0": {
+      "id": "form1[0].Page2[0].f2_05[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        594.0,
+        481.65,
+        605.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_05_0)"
+    },
+    "form1_0_Page2_0_f2_06_0": {
+      "id": "form1[0].Page2[0].f2_06[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        576.0,
+        481.65,
+        588.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_06_0)"
+    },
+    "form1_0_Page2_0_f2_07_0": {
+      "id": "form1[0].Page2[0].f2_07[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        546.001,
+        481.65,
+        558.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_07_0)"
+    },
+    "form1_0_Page2_0_f2_08_0": {
+      "id": "form1[0].Page2[0].f2_08[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        516.002,
+        481.65,
+        528.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_08_0)"
+    },
+    "form1_0_Page2_0_f2_09_0": {
+      "id": "form1[0].Page2[0].f2_09[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        486.0,
+        481.65,
+        497.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_09_0)"
+    },
+    "form1_0_Page2_0_f2_10_0": {
+      "id": "form1[0].Page2[0].f2_10[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        456.001,
+        481.65,
+        468.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_10_0)"
+    },
+    "form1_0_Page2_0_f2_11_0": {
+      "id": "form1[0].Page2[0].f2_11[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        438.001,
+        481.65,
+        450.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_11_0)"
+    },
+    "form1_0_Page2_0_f2_12_0": {
+      "id": "form1[0].Page2[0].f2_12[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        420.001,
+        481.65,
+        432.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_12_0)"
+    },
+    "form1_0_Page2_0_f2_13_0": {
+      "id": "form1[0].Page2[0].f2_13[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        402.001,
+        481.65,
+        414.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_13_0)"
+    },
+    "form1_0_Page2_0_f2_14_0": {
+      "id": "form1[0].Page2[0].f2_14[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        372.002,
+        481.65,
+        384.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_14_0)"
+    },
+    "form1_0_Page2_0_f2_15_0": {
+      "id": "form1[0].Page2[0].f2_15[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        342.0,
+        481.65,
+        353.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_15_0)"
+    },
+    "form1_0_Page2_0_f2_16_0": {
+      "id": "form1[0].Page2[0].f2_16[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        312.001,
+        481.65,
+        324.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_16_0)"
+    },
+    "form1_0_Page2_0_f2_17_0": {
+      "id": "form1[0].Page2[0].f2_17[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        282.002,
+        481.65,
+        294.001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_17_0)"
+    },
+    "form1_0_Page2_0_f2_18_0": {
+      "id": "form1[0].Page2[0].f2_18[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        263.999,
+        481.65,
+        275.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_18_0)"
+    },
+    "form1_0_Page2_0_Line17z_ReadOrder_0_f2_19_0": {
+      "id": "form1[0].Page2[0].Line17z_ReadOrder[0].f2_19[0]",
+      "page": 2,
+      "rect": [
+        257.8,
+        245.999,
+        381.6,
+        257.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_Line17z_ReadOrder_0_f2_19_0)"
+    },
+    "form1_0_Page2_0_Line17z_ReadOrder_0_f2_20_0": {
+      "id": "form1[0].Page2[0].Line17z_ReadOrder[0].f2_20[0]",
+      "page": 2,
+      "rect": [
+        64.8,
+        227.999,
+        381.6,
+        239.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_Line17z_ReadOrder_0_f2_20_0)"
+    },
+    "form1_0_Page2_0_f2_21_0": {
+      "id": "form1[0].Page2[0].f2_21[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        227.999,
+        481.65,
+        239.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_21_0)"
+    },
+    "form1_0_Page2_0_f2_22_0": {
+      "id": "form1[0].Page2[0].f2_22[0]",
+      "page": 2,
+      "rect": [
+        504.0,
+        209.999,
+        576.0,
+        221.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_22_0)"
+    },
+    "form1_0_Page2_0_f2_23_0": {
+      "id": "form1[0].Page2[0].f2_23[0]",
+      "page": 2,
+      "rect": [
+        504.0,
+        191.999,
+        576.0,
+        203.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_23_0)"
+    },
+    "form1_0_Page2_0_f2_24_0": {
+      "id": "form1[0].Page2[0].f2_24[0]",
+      "page": 2,
+      "rect": [
+        410.4,
+        173.999,
+        481.65,
+        185.999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_24_0)"
+    },
+    "form1_0_Page2_0_f2_25_0": {
+      "id": "form1[0].Page2[0].f2_25[0]",
+      "page": 2,
+      "rect": [
+        504.0,
+        144.0,
+        576.0,
+        156.0
+      ],
+      "type": "text",
+      "description": "Auto-extracted (form1_0_Page2_0_f2_25_0)"
+    }
+  }
+}
