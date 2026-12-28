@@ -20,12 +20,16 @@ from .tax_tables import normalize_filing_status
 # ─────────────────────────────────────────────────────────────────────────────
 # Year-specific IL constants (each year is its own registry)
 # ─────────────────────────────────────────────────────────────────────────────
-IL_TAX_RATE = {2024: 0.0495}
-IL_EXEMPTION_PER_PERSON = {2024: 2775}
-IL_SENIOR_BLIND_ADDL = {2024: 1000}   # Lines 10b / 10c: $1,000 per checkbox
-# Federal-AGI ceiling above which the Line 10 exemption allowance is disallowed
-# (2024 IL-1040 Instructions, Step 4). Above the limit → exemption = $0.
-IL_EXEMPTION_AGI_LIMIT = {2024: {'mfj': 500000, 'default': 250000}}
+IL_TAX_RATE = {2023: 0.0495, 2024: 0.0495, 2025: 0.0495}
+# Personal exemption, Line 10a, from each year's IL-1040 instructions.
+IL_EXEMPTION_PER_PERSON = {2023: 2425, 2024: 2775, 2025: 2850}
+IL_SENIOR_BLIND_ADDL = {2023: 1000, 2024: 1000, 2025: 1000}
+# Federal-AGI ceiling above which the Line 10 exemption allowance is disallowed.
+IL_EXEMPTION_AGI_LIMIT = {
+    2023: {'mfj': 500000, 'default': 250000},
+    2024: {'mfj': 500000, 'default': 250000},
+    2025: {'mfj': 500000, 'default': 250000},
+}
 
 
 def _exemption_persons_default(filing_status, has_spouse):
@@ -67,7 +71,7 @@ def compute_il_return(fed_return, il_cfg, year, filing_status, has_spouse):
     L6 = int(subs.get('il_tax_overpayment', 0))
     L7 = int(subs.get('other_sch_m', 0))
     L8 = L5 + L6 + L7                                  # total subtractions
-    L9 = L4 - L8                                       # IL base income
+    L9 = max(0, L4 - L8)                               # IL base income; not below zero
 
     # ── Step 4: Exemptions ──
     persons = int(il.get('exemption_persons',
@@ -153,6 +157,56 @@ def _resolve_il_as_filed(original_cfg, year, filing_status, has_spouse):
     return o
 
 
+def compute_il_original(cfg, year):
+    """Compute an original IL-1040 from a client config and tax year.
+
+    Page 2 line numbers differ in 2023, so the returned dict includes both the
+    shared Steps 2-7 amounts and the year-specific payment / amount-owed lines.
+    """
+    if year not in IL_TAX_RATE:
+        raise ValueError(f"IL-1040 computation is not configured for {year}")
+    fs = cfg['filer']['filing_status']
+    has_spouse = bool(cfg.get('spouse'))
+    fed = compute_individual_return(cfg, year)
+    lines = compute_il_return(fed, cfg.get('illinois'), year, fs, has_spouse)
+    tax = lines['23']
+    payments = lines['25'] + lines['26'] + lines['27'] + lines['28'] + lines['29']
+    if year == 2023:
+        # 2023 has no child-tax-credit line. Total payments is Line 30.
+        total_payments = payments
+        overpay = (total_payments - tax) if total_payments > tax else 0
+        owed = (tax - total_payments) if tax > total_payments else 0
+        page2 = {
+            '24': tax,
+            '30': total_payments,
+            '31': overpay,
+            '32': owed,
+            '40': owed,
+        }
+    else:
+        total_payments = payments + lines['30']
+        overpay = (total_payments - tax) if total_payments > tax else 0
+        owed = (tax - total_payments) if tax > total_payments else 0
+        page2 = {
+            '24': tax,
+            '31': total_payments,
+            '32': overpay,
+            '33': owed,
+            'amount_owed_line': owed,
+        }
+    return {
+        'taxYear': year,
+        'federal_agi': lines['1'],
+        'lines': lines,
+        'page2': page2,
+        'total_tax': tax,
+        'total_payments': total_payments,
+        'amount_owed': owed,
+        'overpayment': overpay,
+        'federal': fed,
+    }
+
+
 def compute_il_amendment(original_cfg, amended_cfg, year, taxpayer_name=None):
     """Turn an originally-filed config and a corrected config into the Form
     IL-1040-X model.
@@ -164,10 +218,10 @@ def compute_il_amendment(original_cfg, amended_cfg, year, taxpayer_name=None):
        original_total_tax, corrected_total_tax, explanation}
     `draw` is the set of line ids that should be rendered (always-on spine +
     any nonzero optional lines)."""
-    if year not in IL_TAX_RATE:
+    if year != 2024:
         raise ValueError(
-            f"IL amendment supported for tax year(s) {sorted(IL_TAX_RATE)} only "
-            f"(got {year}). Add year constants + a year-specific filler to extend.")
+            f"IL amendment support is currently IL-1040-X for tax year 2024 only "
+            f"(got {year}). Add a year-specific IL-1040-X filler to extend.")
 
     fs = amended_cfg['filer']['filing_status']
     has_spouse = bool(amended_cfg.get('spouse'))

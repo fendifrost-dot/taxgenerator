@@ -1,0 +1,1231 @@
+{
+  "form": "il1040",
+  "year": 2025,
+  "pdfFilename": "il1040_2025.pdf",
+  "fields": {
+    "Fiscal year ending year": {
+      "id": "Fiscal year ending year",
+      "page": 1,
+      "rect": [
+        559.742,
+        721.815,
+        582.93402,
+        733.57098
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Fiscal year ending year)"
+    },
+    "Fiscal year ending month": {
+      "id": "Fiscal year ending month",
+      "page": 1,
+      "rect": [
+        533.45203,
+        721.815,
+        556.64398,
+        733.57098
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Fiscal year ending month)"
+    },
+    "step1-A-firstnamemi": {
+      "id": "step1-A-firstnamemi",
+      "page": 1,
+      "rect": [
+        26.040001,
+        666.96002,
+        190.8,
+        681.35999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-firstnamemi)"
+    },
+    "step1-A-lastname": {
+      "id": "step1-A-lastname",
+      "page": 1,
+      "rect": [
+        192.60001,
+        666.96002,
+        384.95999,
+        681.35999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-lastname)"
+    },
+    "Step1-A-dob": {
+      "id": "Step1-A-dob",
+      "page": 1,
+      "rect": [
+        386.76001,
+        666.96002,
+        467.16,
+        681.35999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Step1-A-dob)"
+    },
+    "step1-A-ssn": {
+      "id": "step1-A-ssn",
+      "page": 1,
+      "rect": [
+        468.95999,
+        666.96002,
+        586.32001,
+        681.35999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-ssn)"
+    },
+    "step1-A-spousefirstnamemi": {
+      "id": "step1-A-spousefirstnamemi",
+      "page": 1,
+      "rect": [
+        26.040001,
+        639.84003,
+        190.8,
+        654.23999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-spousefirstnamemi)"
+    },
+    "step1-A-spouselastname": {
+      "id": "step1-A-spouselastname",
+      "page": 1,
+      "rect": [
+        192.60001,
+        639.84003,
+        384.95999,
+        654.23999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-spouselastname)"
+    },
+    "step1-A-spousedob": {
+      "id": "step1-A-spousedob",
+      "page": 1,
+      "rect": [
+        386.76001,
+        639.84003,
+        467.16,
+        654.23999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-spousedob)"
+    },
+    "step1-A-spousessn": {
+      "id": "step1-A-spousessn",
+      "page": 1,
+      "rect": [
+        468.95999,
+        639.84003,
+        586.32001,
+        654.23999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-spousessn)"
+    },
+    "step1-A-mailingaddress": {
+      "id": "step1-A-mailingaddress",
+      "page": 1,
+      "rect": [
+        26.040001,
+        610.32001,
+        237.60001,
+        624.71997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-mailingaddress)"
+    },
+    "step1-A-aptno": {
+      "id": "step1-A-aptno",
+      "page": 1,
+      "rect": [
+        239.39999,
+        610.32001,
+        320.04001,
+        624.71997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-aptno)"
+    },
+    "step1-A-city": {
+      "id": "step1-A-city",
+      "page": 1,
+      "rect": [
+        321.84,
+        610.32001,
+        442.92001,
+        624.71997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-city)"
+    },
+    "step1-A-state": {
+      "id": "step1-A-state",
+      "page": 1,
+      "rect": [
+        444.72,
+        610.32001,
+        504.95999,
+        624.71997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-state)"
+    },
+    "step1-A-zip": {
+      "id": "step1-A-zip",
+      "page": 1,
+      "rect": [
+        506.76001,
+        610.32001,
+        586.32001,
+        624.71997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-zip)"
+    },
+    "step1-A-foreignnation": {
+      "id": "step1-A-foreignnation",
+      "page": 1,
+      "rect": [
+        26.040001,
+        581.28003,
+        237.60001,
+        595.67999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-foreignnation)"
+    },
+    "step1-A-county": {
+      "id": "step1-A-county",
+      "page": 1,
+      "rect": [
+        239.39999,
+        581.28003,
+        341.88,
+        595.67999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-county)"
+    },
+    "step1-A-email": {
+      "id": "step1-A-email",
+      "page": 1,
+      "rect": [
+        343.67999,
+        581.28003,
+        586.32001,
+        595.67999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step1-A-email)"
+    },
+    "filing_status": {
+      "id": "filing_status",
+      "page": 1,
+      "rect": [
+        418.92001,
+        567.59998,
+        429.84,
+        578.64001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (filing_status)"
+    },
+    "dependent_you": {
+      "id": "dependent_you",
+      "page": 1,
+      "rect": [
+        418.44,
+        550.44,
+        429.48001,
+        561.47998
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (dependent_you)"
+    },
+    "dependent_status": {
+      "id": "dependent_status",
+      "page": 1,
+      "rect": [
+        454.44,
+        550.44,
+        465.48001,
+        561.47998
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (dependent_status)"
+    },
+    "residency": {
+      "id": "residency",
+      "page": 1,
+      "rect": [
+        378.0,
+        533.40002,
+        389.04001,
+        544.44
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (residency)"
+    },
+    "Federally adjusted income": {
+      "id": "Federally adjusted income",
+      "page": 1,
+      "rect": [
+        491.49799,
+        504.44601,
+        564.93799,
+        515.24597
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Federally adjusted income)"
+    },
+    "Federally tax-exempt interest": {
+      "id": "Federally tax-exempt interest",
+      "page": 1,
+      "rect": [
+        491.49799,
+        493.24799,
+        564.93799,
+        504.048
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Federally tax-exempt interest)"
+    },
+    "Other additions": {
+      "id": "Other additions",
+      "page": 1,
+      "rect": [
+        491.49799,
+        482.37601,
+        564.93799,
+        493.17599
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Other additions)"
+    },
+    "Total income": {
+      "id": "Total income",
+      "page": 1,
+      "rect": [
+        491.49799,
+        471.617,
+        564.93799,
+        482.41699
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total income)"
+    },
+    "step3-5": {
+      "id": "step3-5",
+      "page": 1,
+      "rect": [
+        413.69199,
+        433.26999,
+        486.41199,
+        444.79001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step3-5)"
+    },
+    "step3-6": {
+      "id": "step3-6",
+      "page": 1,
+      "rect": [
+        414.30301,
+        411.758,
+        487.02301,
+        423.27802
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step3-6)"
+    },
+    "step3-7": {
+      "id": "step3-7",
+      "page": 1,
+      "rect": [
+        414.30301,
+        399.23199,
+        487.02301,
+        410.75201
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step3-7)"
+    },
+    "Total of your subtractions": {
+      "id": "Total of your subtractions",
+      "page": 1,
+      "rect": [
+        491.90799,
+        389.95999,
+        565.34802,
+        401.48001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total of your subtractions)"
+    },
+    "Illinois base income": {
+      "id": "Illinois base income",
+      "page": 1,
+      "rect": [
+        491.90799,
+        378.009,
+        565.34802,
+        389.52899
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Illinois base income)"
+    },
+    "Exemption amount": {
+      "id": "Exemption amount",
+      "page": 1,
+      "rect": [
+        418.62299,
+        352.06201,
+        487.02301,
+        363.582
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Exemption amount)"
+    },
+    "over_65_you": {
+      "id": "over_65_you",
+      "page": 1,
+      "rect": [
+        163.080002,
+        341.64001,
+        172.08,
+        350.64001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (over_65_you)"
+    },
+    "over_65_spouse": {
+      "id": "over_65_spouse",
+      "page": 1,
+      "rect": [
+        210.72,
+        341.64001,
+        219.72,
+        350.64001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (over_65_spouse)"
+    },
+    "65 or older exemption amount": {
+      "id": "65 or older exemption amount",
+      "page": 1,
+      "rect": [
+        418.62299,
+        339.55099,
+        487.02301,
+        351.07101
+      ],
+      "type": "text",
+      "description": "Auto-extracted (65 or older exemption amount)"
+    },
+    "blind_you": {
+      "id": "blind_you",
+      "page": 1,
+      "rect": [
+        163.080002,
+        329.64001,
+        172.08,
+        338.64001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (blind_you)"
+    },
+    "blind": {
+      "id": "blind",
+      "page": 1,
+      "rect": [
+        210.72,
+        329.64001,
+        219.72,
+        338.64001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (blind)"
+    },
+    "Legally blind exemption amount": {
+      "id": "Legally blind exemption amount",
+      "page": 1,
+      "rect": [
+        418.62299,
+        329.845,
+        487.02301,
+        341.36499
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Legally blind exemption amount)"
+    },
+    "Claiming dependents": {
+      "id": "Claiming dependents",
+      "page": 1,
+      "rect": [
+        418.62299,
+        308.349,
+        487.02301,
+        319.86899
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Claiming dependents)"
+    },
+    "Exemption allowance": {
+      "id": "Exemption allowance",
+      "page": 1,
+      "rect": [
+        498.47101,
+        296.16299,
+        566.87097,
+        307.68301
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Exemption allowance)"
+    },
+    "Illinois net income from Schedule NR": {
+      "id": "Illinois net income from Schedule NR",
+      "page": 1,
+      "rect": [
+        496.48999,
+        257.22101,
+        564.89001,
+        268.741
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Illinois net income from Schedule NR)"
+    },
+    "Multiply residency rate": {
+      "id": "Multiply residency rate",
+      "page": 1,
+      "rect": [
+        496.48999,
+        236.786,
+        564.89001,
+        248.306
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Multiply residency rate)"
+    },
+    "Recapture of investment tax credits": {
+      "id": "Recapture of investment tax credits",
+      "page": 1,
+      "rect": [
+        496.48999,
+        224.494,
+        564.89001,
+        236.01401
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Recapture of investment tax credits)"
+    },
+    "Income tax": {
+      "id": "Income tax",
+      "page": 1,
+      "rect": [
+        496.48999,
+        213.186,
+        564.89001,
+        224.70599
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Income tax)"
+    },
+    "Income tax paid to another state": {
+      "id": "Income tax paid to another state",
+      "page": 1,
+      "rect": [
+        418.66699,
+        186.66901,
+        487.06699,
+        198.189
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Income tax paid to another state)"
+    },
+    "Schedule ICR": {
+      "id": "Schedule ICR",
+      "page": 1,
+      "rect": [
+        418.66699,
+        164.406006,
+        487.06699,
+        175.92599
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Schedule ICR)"
+    },
+    "Credit amount from Schedule 1299-C": {
+      "id": "Credit amount from Schedule 1299-C",
+      "page": 1,
+      "rect": [
+        418.66699,
+        154.106995,
+        487.06699,
+        165.626999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Credit amount from Schedule 1299-C)"
+    },
+    "Total of your credits": {
+      "id": "Total of your credits",
+      "page": 1,
+      "rect": [
+        496.17999,
+        142.824005,
+        564.58002,
+        154.343994
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total of your credits)"
+    },
+    "Tax after nonrefundable credits": {
+      "id": "Tax after nonrefundable credits",
+      "page": 1,
+      "rect": [
+        496.17999,
+        131.697006,
+        564.58002,
+        143.216995
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Tax after nonrefundable credits)"
+    },
+    "Household employment tax": {
+      "id": "Household employment tax",
+      "page": 1,
+      "rect": [
+        496.48901,
+        104.024002,
+        564.88898,
+        115.543999
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Household employment tax)"
+    },
+    "Use tax": {
+      "id": "Use tax",
+      "page": 1,
+      "rect": [
+        496.48901,
+        82.424202,
+        564.88898,
+        93.944199
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Use tax)"
+    },
+    "Compassionate Use of Medical Cannabis Program Act": {
+      "id": "Compassionate Use of Medical Cannabis Program Act",
+      "page": 1,
+      "rect": [
+        496.48901,
+        71.333199,
+        564.88898,
+        82.853203
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Compassionate Use of Medical Cannabis Program Act)"
+    },
+    "Total Tax": {
+      "id": "Total Tax",
+      "page": 1,
+      "rect": [
+        496.48901,
+        58.933201,
+        564.88898,
+        70.453201
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total Tax)"
+    },
+    "Total tax from Page 1": {
+      "id": "Total tax from Page 1",
+      "page": 2,
+      "rect": [
+        495.25201,
+        734.66498,
+        561.99701,
+        747.625
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total tax from Page 1)"
+    },
+    "Illinois Income Tax withheld": {
+      "id": "Illinois Income Tax withheld",
+      "page": 2,
+      "rect": [
+        413.28601,
+        705.84601,
+        485.28601,
+        717.36603
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Illinois Income Tax withheld)"
+    },
+    "Estimated payments": {
+      "id": "Estimated payments",
+      "page": 2,
+      "rect": [
+        413.28601,
+        680.70099,
+        485.28601,
+        692.22101
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Estimated payments)"
+    },
+    "Pass-through withholding": {
+      "id": "Pass-through withholding",
+      "page": 2,
+      "rect": [
+        413.28601,
+        667.27301,
+        485.28601,
+        678.79303
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Pass-through withholding)"
+    },
+    "Pass-through entity tax credit": {
+      "id": "Pass-through entity tax credit",
+      "page": 2,
+      "rect": [
+        413.28601,
+        655.31299,
+        485.28601,
+        666.83301
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Pass-through entity tax credit)"
+    },
+    "Earned Income Tax Credit from Schedule IL-E/EIC": {
+      "id": "Earned Income Tax Credit from Schedule IL-E/EIC",
+      "page": 2,
+      "rect": [
+        413.28601,
+        642.716,
+        485.28601,
+        654.23602
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Earned Income Tax Credit from Schedule IL-E/EIC)"
+    },
+    "Child Tax credit from Sch_IL-EITC": {
+      "id": "Child Tax credit from Sch.IL-EITC",
+      "page": 2,
+      "rect": [
+        413.28601,
+        630.49701,
+        485.28601,
+        642.01703
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Child Tax credit from Sch_IL-EITC)"
+    },
+    "Total payments and refundable credit": {
+      "id": "Total payments and refundable credit",
+      "page": 2,
+      "rect": [
+        495.978,
+        618.41498,
+        561.99701,
+        631.375
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total payments and refundable credit)"
+    },
+    "If Line 31 is greater": {
+      "id": "If Line 31 is greater",
+      "page": 2,
+      "rect": [
+        495.978,
+        588.29498,
+        561.99701,
+        601.255
+      ],
+      "type": "text",
+      "description": "Auto-extracted (If Line 31 is greater)"
+    },
+    "If Line 24 is greater": {
+      "id": "If Line 24 is greater",
+      "page": 2,
+      "rect": [
+        495.978,
+        575.18799,
+        561.99701,
+        588.14801
+      ],
+      "type": "text",
+      "description": "Auto-extracted (If Line 24 is greater)"
+    },
+    "Late-payment penalty for underpayment": {
+      "id": "Late-payment penalty for underpayment",
+      "page": 2,
+      "rect": [
+        413.28601,
+        548.20398,
+        485.28601,
+        561.164
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Late-payment penalty for underpayment)"
+    },
+    "Check if at least twothirds of your federal gross income is from farming": {
+      "id": "Check if at least twothirds of your federal gross income is from farming",
+      "page": 2,
+      "rect": [
+        63.720001,
+        534.71997,
+        72.599998,
+        543.71997
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check if at least twothirds of your federal gross income is from farming)"
+    },
+    "Check if you or your spouse are 65 or older and permanently living in a nursing home": {
+      "id": "Check if you or your spouse are 65 or older and permanently living in a nursing home",
+      "page": 2,
+      "rect": [
+        63.720001,
+        522.23999,
+        72.599998,
+        531.23999
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check if you or your spouse are 65 or older and permanently living in a nursing home)"
+    },
+    "Check if your income was not received evenly during the year and you annualized your income on Form IL2210": {
+      "id": "Check if your income was not received evenly during the year and you annualized your income on Form IL2210",
+      "page": 2,
+      "rect": [
+        63.720001,
+        509.76001,
+        72.599998,
+        518.76001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check if your income was not received evenly during the year and you annualized your income on Form IL2210)"
+    },
+    "Check if you were not required to file an Illinois Individual Income Tax return in the previous tax year": {
+      "id": "Check if you were not required to file an Illinois Individual Income Tax return in the previous tax year",
+      "page": 2,
+      "rect": [
+        63.720001,
+        484.79999,
+        72.599998,
+        493.67999
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check if you were not required to file an Illinois Individual Income Tax return in the previous tax year)"
+    },
+    "Voluntary charitable donations": {
+      "id": "Voluntary charitable donations",
+      "page": 2,
+      "rect": [
+        412.28601,
+        472.673,
+        484.28601,
+        485.633
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Voluntary charitable donations)"
+    },
+    "Total penalty and donations": {
+      "id": "Total penalty and donations",
+      "page": 2,
+      "rect": [
+        495.32401,
+        460.659,
+        561.99701,
+        473.61899
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total penalty and donations)"
+    },
+    "Overpayment amount": {
+      "id": "Overpayment amount",
+      "page": 2,
+      "rect": [
+        495.32401,
+        420.422,
+        561.99701,
+        433.38199
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Overpayment amount)"
+    },
+    "Refunded to you": {
+      "id": "Refunded to you",
+      "page": 2,
+      "rect": [
+        495.32401,
+        408.004,
+        561.99701,
+        420.96399
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Refunded to you)"
+    },
+    "refund": {
+      "id": "refund",
+      "page": 2,
+      "rect": [
+        63.720001,
+        324.12,
+        72.599998,
+        333.12
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (refund)"
+    },
+    "Routing number": {
+      "id": "Routing number",
+      "page": 2,
+      "rect": [
+        248.771,
+        360.0,
+        382.931,
+        373.20001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Routing number)"
+    },
+    "account_type": {
+      "id": "account_type",
+      "page": 2,
+      "rect": [
+        475.43399,
+        358.862,
+        489.83401,
+        373.26199
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (account_type)"
+    },
+    "Account number": {
+      "id": "Account number",
+      "page": 2,
+      "rect": [
+        249.12,
+        342.0,
+        503.28,
+        355.20001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Account number)"
+    },
+    "Amount to be credited forwarded": {
+      "id": "Amount to be credited forwarded",
+      "page": 2,
+      "rect": [
+        495.323,
+        311.522,
+        561.99701,
+        324.48199
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Amount to be credited forwarded)"
+    },
+    "Amount you owe": {
+      "id": "Amount you owe",
+      "page": 2,
+      "rect": [
+        495.32401,
+        270.90302,
+        561.99701,
+        283.86301
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Amount you owe)"
+    },
+    "Check this box and include your email address in Step 1 if IDOR may share your income and other information from this return": {
+      "id": "Check this box and include your email address in Step 1 if IDOR may share your income and other information from this return",
+      "page": 2,
+      "rect": [
+        52.68,
+        237.60001,
+        61.68,
+        246.60001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check this box and include your email address in Step 1 if IDOR may share your income and other information from this return)"
+    },
+    "Self": {
+      "id": "Self",
+      "page": 2,
+      "rect": [
+        36.720001,
+        204.24001,
+        45.599998,
+        213.24001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Self)"
+    },
+    "Spouse_3": {
+      "id": "Spouse_3",
+      "page": 2,
+      "rect": [
+        74.639999,
+        204.24001,
+        83.639999,
+        213.24001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Spouse_3)"
+    },
+    "Dependents": {
+      "id": "Dependents",
+      "page": 2,
+      "rect": [
+        128.639999,
+        204.24001,
+        137.639999,
+        213.24001
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Dependents)"
+    },
+    "date_2": {
+      "id": "date_2",
+      "page": 2,
+      "rect": [
+        386.16,
+        140.279999,
+        458.64001,
+        154.679993
+      ],
+      "type": "text",
+      "description": "Auto-extracted (date_2)"
+    },
+    "DaytimeAreaCode_1": {
+      "id": "DaytimeAreaCode_1",
+      "page": 2,
+      "rect": [
+        466.19,
+        140.279999,
+        486.595,
+        154.679993
+      ],
+      "type": "text",
+      "description": "Auto-extracted (DaytimeAreaCode_1)"
+    },
+    "phone_number_1": {
+      "id": "phone_number_1",
+      "page": 2,
+      "rect": [
+        488.76001,
+        140.279999,
+        587.88,
+        154.679993
+      ],
+      "type": "text",
+      "description": "Auto-extracted (phone_number_1)"
+    },
+    "PrintType paid preparers namePaid Preparer Use Only": {
+      "id": "PrintType paid preparers namePaid Preparer Use Only",
+      "page": 2,
+      "rect": [
+        71.639999,
+        113.120003,
+        254.88,
+        127.519997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PrintType paid preparers namePaid Preparer Use Only)"
+    },
+    "Paid preparers signaturePaid Preparer Use Only": {
+      "id": "Paid preparers signaturePaid Preparer Use Only",
+      "page": 2,
+      "rect": [
+        256.44,
+        113.120003,
+        384.48001,
+        127.519997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Paid preparers signaturePaid Preparer Use Only)"
+    },
+    "Date mmddyyyyPaid Preparer Use Only": {
+      "id": "Date mmddyyyyPaid Preparer Use Only",
+      "page": 2,
+      "rect": [
+        386.04001,
+        113.120003,
+        458.76001,
+        127.519997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Date mmddyyyyPaid Preparer Use Only)"
+    },
+    "Check if": {
+      "id": "Check if",
+      "page": 2,
+      "rect": [
+        462.0,
+        126.599998,
+        472.67999,
+        137.399994
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check if)"
+    },
+    "Paid Preparers PTINCheck if selfemployed": {
+      "id": "Paid Preparers PTINCheck if selfemployed",
+      "page": 2,
+      "rect": [
+        514.20001,
+        113.120003,
+        587.88,
+        127.519997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Paid Preparers PTINCheck if selfemployed)"
+    },
+    "Firms name": {
+      "id": "Firms name",
+      "page": 2,
+      "rect": [
+        147.839996,
+        98.639999,
+        384.35999,
+        112.68
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Firms name)"
+    },
+    "Firms FEIN": {
+      "id": "Firms FEIN",
+      "page": 2,
+      "rect": [
+        460.44,
+        98.639999,
+        587.88,
+        112.68
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Firms FEIN)"
+    },
+    "Firms address": {
+      "id": "Firms address",
+      "page": 2,
+      "rect": [
+        147.839996,
+        83.639999,
+        384.35999,
+        97.199997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Firms address)"
+    },
+    "DaytimeAreaCode_2": {
+      "id": "DaytimeAreaCode_2",
+      "page": 2,
+      "rect": [
+        468.043,
+        83.220001,
+        488.034,
+        97.620003
+      ],
+      "type": "text",
+      "description": "Auto-extracted (DaytimeAreaCode_2)"
+    },
+    "phone_number_2": {
+      "id": "phone_number_2",
+      "page": 2,
+      "rect": [
+        489.60001,
+        83.220001,
+        587.88,
+        97.620003
+      ],
+      "type": "text",
+      "description": "Auto-extracted (phone_number_2)"
+    },
+    "area code": {
+      "id": "area code",
+      "page": 2,
+      "rect": [
+        306.22,
+        49.48,
+        329.26001,
+        63.880001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (area code)"
+    },
+    "phone_number_3": {
+      "id": "phone_number_3",
+      "page": 2,
+      "rect": [
+        331.44,
+        49.48,
+        458.51999,
+        63.880001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (phone_number_3)"
+    },
+    "Check if the Department may": {
+      "id": "Check if the Department may",
+      "page": 2,
+      "rect": [
+        460.92001,
+        69.839996,
+        471.72,
+        80.639999
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check if the Department may)"
+    },
+    "date_1": {
+      "id": "date_1",
+      "page": 2,
+      "rect": [
+        191.216,
+        140.279999,
+        255.186,
+        154.679993
+      ],
+      "type": "text",
+      "description": "Auto-extracted (date_1)"
+    },
+    "step12-designeesig": {
+      "id": "step12-designeesig",
+      "page": 2,
+      "rect": [
+        71.760002,
+        49.48,
+        302.901,
+        63.880001
+      ],
+      "type": "text",
+      "description": "Auto-extracted (step12-designeesig)"
+    },
+    "Print": {
+      "id": "Print",
+      "page": 2,
+      "rect": [
+        498.966,
+        8.3754396,
+        563.76599,
+        29.975401
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Print)"
+    },
+    "Reset": {
+      "id": "Reset",
+      "page": 2,
+      "rect": [
+        426.879,
+        8.3754396,
+        491.67899,
+        29.975401
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Reset)"
+    }
+  }
+}
