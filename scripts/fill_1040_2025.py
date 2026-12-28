@@ -324,6 +324,11 @@ def fill_1040_2025(d):
 
     # ── Filing Status: Single (uses rect-based disambiguation) ──
     put_check('fs.single')
+    digital = str(d.get('digital_assets') or '').lower()
+    if digital == 'yes':
+        page1.append((519.4, 498.0, 'X', 11))
+    elif digital == 'no':
+        page1.append((555.4, 498.0, 'X', 11))
 
     # ── Page 1 income lines ──
     # All income lines blank EXCEPT L8, L9, L10 (page 1 ends at L10 in 2025).
@@ -424,7 +429,7 @@ if __name__ == '__main__':
         'net_profit': 861032,
         'half_se':    22448,
         'agi':        838584,
-        'std_ded':    15000,
+        'std_ded':    15750,
         'taxable':    823584,
         'fed_tax':    261746,
         'sch2_total': 50252,

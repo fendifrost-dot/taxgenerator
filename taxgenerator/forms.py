@@ -146,6 +146,7 @@ def generate_packet(cfg, year):
     year_sc = (cfg.get('years') or {}).get(year, {}).get('schedule_c') or {}
     d['vehicle_no_personal_use'] = bool(year_sc.get('vehicle_no_personal_use'))
     d['filing_status'] = cfg['filer']['filing_status']
+    d['digital_assets'] = cfg.get('digital_assets')
 
     identity = _identity_from_config(cfg)
     saved = _set_identity(fpp, identity)
@@ -174,6 +175,7 @@ def generate_packet(cfg, year):
                     'sch2_total': d['sch2_total'],
                     'total_tax':  d['total_tax'],
                     'filing_status': cfg['filer']['filing_status'],
+                    'digital_assets': cfg.get('digital_assets'),
                 })
             finally:
                 _restore_identity_module('fill_1040_2025', saved_2025)
@@ -197,6 +199,7 @@ def generate_packet(cfg, year):
                 'sch2_total': d['sch2_total'],
                 'total_tax':  d['total_tax'],
                 'filing_status': cfg['filer']['filing_status'],
+                'digital_assets': cfg.get('digital_assets'),
             })
         else:
             pkt_1040 = fpp.fill_1040(d)
@@ -328,6 +331,7 @@ def generate_il1040_packet(cfg, year):
         'zip': addr.get('zip', ''),
         'filing_status': filer['filing_status'],
         'birth_year': filer.get('birth_year') or '',
+        'date_of_birth': filer.get('date_of_birth') or '',
         'county': (cfg.get('illinois') or {}).get('county') or '',
     }
     return fill_il1040(model, identity)

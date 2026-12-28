@@ -5,6 +5,7 @@ Sources:
 - Rev. Proc. 2022-38 (2023 inflation adjustments)
 - Rev. Proc. 2023-34 (2024 inflation adjustments)
 - Rev. Proc. 2024-40 (2025 inflation adjustments)
+- 2025 Form 1040 and Publication 17 (2025) standard deduction after the later 2025 increase
 - SSA wage base announcements
 """
 
@@ -79,7 +80,7 @@ BRACKETS = {2023: BRACKETS_2023, 2024: BRACKETS_2024, 2025: BRACKETS_2025}
 STD_DEDUCTION = {
     2023: {'single': 13850, 'mfj': 27700, 'mfs': 13850, 'hoh': 20800, 'qss': 27700},
     2024: {'single': 14600, 'mfj': 29200, 'mfs': 14600, 'hoh': 21900, 'qss': 29200},
-    2025: {'single': 15000, 'mfj': 30000, 'mfs': 15000, 'hoh': 22500, 'qss': 30000},
+    2025: {'single': 15750, 'mfj': 31500, 'mfs': 15750, 'hoh': 23625, 'qss': 31500},
 }
 
 # Age-65 / blind additional std deduction

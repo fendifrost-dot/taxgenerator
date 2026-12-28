@@ -701,6 +701,11 @@ def fill_1040(d):
     if yr == 2024 and d.get('client_id') != 'pasta_pals':
         if d.get('filing_status') == 'single':
             page1.append((103.8, 585.0, 'X', 11))
+        digital = str(d.get('digital_assets') or '').lower()
+        if digital == 'yes':
+            page1.append((505.0, 484.0, 'X', 11))
+        elif digital == 'no':
+            page1.append((541.0, 484.0, 'X', 11))
     else:
         fs_box = fields.get('filing_status_single')
         if fs_box and fs_box.get('rect'):

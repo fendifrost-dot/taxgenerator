@@ -47,6 +47,10 @@ def main(argv=None):
                              '(or {client_id}_{year}_1040X.pdf in --amend mode)')
     parser.add_argument('--birth-year', default=None,
                         help='Year of birth to print on Form IL-1040 for this generation.')
+    parser.add_argument('--date-of-birth', default=None,
+                        help='Full date of birth MM/DD/YYYY for the 2025 IL-1040. Not logged.')
+    parser.add_argument('--digital-assets', default=None, choices=['yes', 'no'],
+                        help='Stored answer for the Form 1040 digital-assets question.')
     parser.add_argument('--county', default=None,
                         help='Illinois county to print on Form IL-1040 for this generation.')
     parser.add_argument('--ssn-file', default=None,
@@ -77,6 +81,11 @@ def main(argv=None):
 
     if args.birth_year:
         cfg.setdefault('filer', {})['birth_year'] = str(args.birth_year)
+    if args.date_of_birth:
+        cfg.setdefault('filer', {})['date_of_birth'] = args.date_of_birth
+        cfg['filer']['birth_year'] = args.date_of_birth[-4:]
+    if args.digital_assets:
+        cfg['digital_assets'] = args.digital_assets
     if args.county:
         illinois = dict(cfg.get('illinois') or {})
         illinois['county'] = args.county
@@ -188,8 +197,13 @@ def _print_draft(cfg, year):
             print("Cooperative patronage is absent and treated as not a patron.")
         else:
             print("QBI deduction was not computed.")
-    if not (cfg.get('filer') or {}).get('birth_year'):
+    filer = cfg.get('filer') or {}
+    if year == 2025 and not filer.get('date_of_birth'):
+        print("Illinois full date of birth is not stored. Supply --date-of-birth to print it.")
+    elif not filer.get('birth_year'):
         print("Illinois year of birth is not stored. Supply --birth-year to print it.")
+    if not cfg.get('digital_assets'):
+        print("Form 1040 digital-assets answer is not stored. The question stays blank.")
     if not ((cfg.get('illinois') or {}).get('county')):
         print("Illinois county is not stored. Supply --county to print it.")
     unallocated = cfg.get('_unallocated_expenses') or []

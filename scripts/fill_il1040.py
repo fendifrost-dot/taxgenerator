@@ -208,7 +208,9 @@ def fill_il1040(model, identity):
     put(1, names['city'], identity['city'])
     put(1, names['state'], identity['state'])
     put(1, names['zip'], identity['zip'])
-    if identity.get('birth_year'):
+    if year == 2025 and identity.get('date_of_birth'):
+        put(1, names['birth'], identity['date_of_birth'])
+    elif identity.get('birth_year'):
         put(1, names['birth'], identity['birth_year'])
     if identity.get('county'):
         put(1, names['county'], identity['county'])
