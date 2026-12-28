@@ -53,6 +53,16 @@ def main(argv=None):
                         help='Stored answer for the Form 1040 digital-assets question.')
     parser.add_argument('--county', default=None,
                         help='Illinois county to print on Form IL-1040 for this generation.')
+    parser.add_argument('--vehicle-method', default=None, choices=['actual', 'standard_mileage'],
+                        help='Vehicle deduction method for this tax year.')
+    parser.add_argument('--business-miles', default=None, type=int,
+                        help='Business miles for the tax year.')
+    parser.add_argument('--commuting-miles', default=None, type=int,
+                        help='Commuting miles. Defaults to 0 under standard mileage.')
+    parser.add_argument('--other-miles', default=None, type=int,
+                        help='Other miles. Defaults to 0 under standard mileage.')
+    parser.add_argument('--vehicle-placed-in-service', default=None,
+                        help='Vehicle placed-in-service date MM/DD/YYYY. Left blank if omitted.')
     parser.add_argument('--ssn-file', default=None,
                         help='Path outside the repository to a file containing the '
                              'full SSN for this generation only. The SSN is not logged.')
@@ -86,6 +96,19 @@ def main(argv=None):
         cfg['filer']['birth_year'] = args.date_of_birth[-4:]
     if args.digital_assets:
         cfg['digital_assets'] = args.digital_assets
+    year_block = (cfg.get('years') or {}).get(args.year)
+    if year_block is not None:
+        sc = year_block.setdefault('schedule_c', {})
+        if args.vehicle_method:
+            sc['vehicle_method'] = args.vehicle_method
+        if args.business_miles is not None:
+            sc['business_miles'] = args.business_miles
+        if args.commuting_miles is not None:
+            sc['commuting_miles'] = args.commuting_miles
+        if args.other_miles is not None:
+            sc['other_miles'] = args.other_miles
+        if args.vehicle_placed_in_service:
+            sc['vehicle_placed_in_service'] = args.vehicle_placed_in_service
     if args.county:
         illinois = dict(cfg.get('illinois') or {})
         illinois['county'] = args.county

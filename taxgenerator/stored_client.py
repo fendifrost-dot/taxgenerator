@@ -11,6 +11,7 @@ import urllib.request
 from pathlib import Path
 
 from .config import ConfigError, validate_config
+from .vehicle import ACTUAL_VEHICLE_CATEGORIES, apply_standard_mileage, vehicle_config
 
 
 BUSINESS_LINE = {
@@ -94,11 +95,12 @@ def config_from_stored(client, tax_return, year):
     unallocated = []
     vehicle_rows_100 = 0
     vehicle_rows_other = 0
-    vehicle_categories = {
-        'Car & Gas (Fuel)',
-        'Vehicle Repairs, Oil & Tires',
-        'Auto Insurance, Tolls & Parking',
-    }
+    vehicle_categories = ACTUAL_VEHICLE_CATEGORIES
+    vehicle = vehicle_config(wf)
+    use_standard = (
+        vehicle['vehicle_method'] == 'standard_mileage'
+        and vehicle['business_miles'] is not None
+    )
     for row in expense_rows:
         treatment = row.get('treatment')
         amount = int(row.get('amount') or 0)
@@ -124,6 +126,9 @@ def config_from_stored(client, tax_return, year):
                 continue
             if category in vehicle_categories:
                 vehicle_rows_100 += 1
+                if use_standard:
+                    # Standard mileage replaces actual vehicle costs.
+                    continue
             line = BUSINESS_100_LINE.get(category)
             if line:
                 schedule_c[line] = schedule_c.get(line, 0) + amount
@@ -143,6 +148,17 @@ def config_from_stored(client, tax_return, year):
         schedule_c['part_v_other'] = part_v
     if vehicle_rows_100 and not vehicle_rows_other:
         schedule_c['vehicle_no_personal_use'] = True
+    schedule_c['vehicle_method'] = vehicle['vehicle_method']
+    if vehicle['business_miles'] is not None:
+        schedule_c['business_miles'] = vehicle['business_miles']
+    if vehicle['commuting_miles'] not in (None, ''):
+        schedule_c['commuting_miles'] = int(vehicle['commuting_miles'])
+    if vehicle['other_miles'] not in (None, ''):
+        schedule_c['other_miles'] = int(vehicle['other_miles'])
+    if vehicle['vehicle_placed_in_service']:
+        schedule_c['vehicle_placed_in_service'] = vehicle['vehicle_placed_in_service']
+    if use_standard:
+        apply_standard_mileage(schedule_c, year)
 
     birth_year = None
     date_of_birth = None

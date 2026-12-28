@@ -11,6 +11,7 @@ from .tax_tables import (
     get_ss_wage_base, normalize_filing_status,
 )
 from .config import has_schedule_c, get_year_data
+from .vehicle import apply_standard_mileage
 
 
 def compute_schedule_c(year_data):
@@ -230,6 +231,8 @@ def compute_individual_return(cfg, year):
             "filing_status is unknown; refuse to compute rather than invent one"
         )
     year_data = get_year_data(cfg, year)
+    if isinstance(year_data.get('schedule_c'), dict):
+        apply_standard_mileage(year_data['schedule_c'], year)
     other_income = cfg.get('other_income', {})
     payments = cfg.get('payments', {})
 
