@@ -8,7 +8,8 @@ from .config import (
     require_complete_identity,
 )
 from .forms import (generate_packet, generate_amendment_packet,
-                    generate_il_amendment_packet)
+                    generate_il_amendment_packet, generate_il1040_packet)
+from .stored_client import load_stored_client, apply_generation_ssn
 
 PACKET_YEARS = (2023, 2024, 2025)
 SUPPORTED_YEARS = (2023, 2024, 2025)
@@ -19,9 +20,12 @@ def main(argv=None):
         prog='python3 -m taxgenerator',
         description='Generate a federal tax return packet from a client JSON config.',
     )
-    parser.add_argument('--client', required=True,
+    parser.add_argument('--client', default=None,
                         help='Path to client JSON config. In --amend mode this is '
                              'the CORRECTED (amended) config.')
+    parser.add_argument('--client-id', default=None,
+                        help='CC Tax clients.id. Loads the stored client and that '
+                             'year of tax_returns.workflow_state instead of a JSON file.')
     parser.add_argument('--year', required=True, type=int, choices=list(SUPPORTED_YEARS),
                         help='Tax year (2023, 2024, or 2025).')
     parser.add_argument('--draft', action='store_true',
@@ -34,25 +38,45 @@ def main(argv=None):
                         help='Path to the originally-filed (as-filed) client config. '
                              'Required with --amend.')
     parser.add_argument('--state', default='federal', choices=['federal', 'IL'],
-                        help='Jurisdiction for --amend. "federal" → Form 1040-X '
-                             '(default); "IL" → Illinois Form IL-1040-X.')
+                        help='federal → Form 1040 packet (default). IL → original '
+                             'Form IL-1040, or Form IL-1040-X when used with --amend.')
     parser.add_argument('--out', default='dist',
                         help='Output directory (default: dist)')
     parser.add_argument('--filename', default=None,
                         help='Output filename. Default: {client_id}_{year}_RETURN.pdf '
                              '(or {client_id}_{year}_1040X.pdf in --amend mode)')
+    parser.add_argument('--ssn-file', default=None,
+                        help='Path outside the repository to a file containing the '
+                             'full SSN for this generation only. The SSN is not logged.')
     args = parser.parse_args(argv)
 
     if args.amend and not args.original:
         parser.error("--amend requires --original (path to the as-filed config)")
     if args.draft and args.amend:
         parser.error("--draft cannot be combined with --amend")
+    if not args.client and not args.client_id:
+        parser.error("provide --client or --client-id")
+    if args.client and args.client_id:
+        parser.error("use only one of --client or --client-id")
 
     try:
-        cfg = load_client(args.client)
+        if args.client_id:
+            cfg = load_stored_client(args.client_id, args.year)
+        else:
+            cfg = load_client(args.client)
     except ConfigError as e:
         print(f"Config error: {e}", file=sys.stderr)
         return 2
+    except Exception as e:
+        print(f"Config error: could not load stored client ({e.__class__.__name__})", file=sys.stderr)
+        return 2
+
+    if not args.draft:
+        try:
+            cfg = apply_generation_ssn(cfg, args.ssn_file)
+        except ConfigError as e:
+            print(f"Config error: {e}", file=sys.stderr)
+            return 2
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -114,9 +138,14 @@ def main(argv=None):
         print(f"Config error: {e}", file=sys.stderr)
         return 2
 
-    pdf_bytes = generate_packet(cfg, args.year)
+    if args.state == 'IL':
+        pdf_bytes = generate_il1040_packet(cfg, args.year)
+        default_name = f"{cfg['client_id']}_{args.year}_IL1040.pdf"
+    else:
+        pdf_bytes = generate_packet(cfg, args.year)
+        default_name = f"{cfg['client_id']}_{args.year}_RETURN.pdf"
 
-    fname = args.filename or f"{cfg['client_id']}_{args.year}_RETURN.pdf"
+    fname = args.filename or default_name
     out_path = out_dir / fname
     out_path.write_bytes(pdf_bytes)
     print(f"\nWrote {out_path} ({len(pdf_bytes):,} bytes)")
@@ -137,10 +166,16 @@ def _print_draft(cfg, year):
             print(f"  - {field}")
     else:
         print("Identity fields are present.")
+    unallocated = cfg.get('_unallocated_expenses') or []
+    if unallocated:
+        print("Expenses left unallocated (no stored treatment to deduct them):")
+        for category in unallocated:
+            print(f"  - {category}")
     if year not in PACKET_YEARS:
         print(f"Packet generation is not available for {year}.")
     elif not identity_complete(cfg):
         print("Packet generation is blocked until identity is complete.")
+        print("Supply the full SSN at generation time with --ssn-file or TAXGENERATOR_SSN.")
     else:
         print("Re-run without --draft to generate a packet for this year.")
     print("No return packet was written.")

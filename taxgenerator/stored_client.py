@@ -1,0 +1,184 @@
+"""Build a generator config from CC Tax stored client + draft return rows.
+
+Only facts present on the client row or in tax_returns.workflow_state are
+used. Mixed expenses stay unallocated when no business-use percentage is
+stored. Personal rows stay nondeductible. Missing identity stays missing.
+"""
+import json
+import os
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from .config import ConfigError, validate_config
+
+
+BUSINESS_LINE = {
+    'Marketing & Advertising': 'advertising',
+    'Contractors / 1099 Labor': 'contract_labor',
+    'Legal, CPA & Professional Fees': 'legal_professional',
+    'Business Insurance & Licenses': 'insurance',
+    'Travel (Flights, Hotels, Rides)': 'travel',
+}
+
+# 100% business-use rows. Vehicle categories use actual costs on Schedule C
+# line 9. No mileage is stored, so standard mileage is not added.
+BUSINESS_100_LINE = {
+    'Home / Office Rent & Lease': 'rent_other',
+    'Utilities (Electric, Gas, Water)': 'utilities',
+    'Car & Gas (Fuel)': 'car_truck',
+    'Vehicle Repairs, Oil & Tires': 'car_truck',
+    'Auto Insurance, Tolls & Parking': 'car_truck',
+}
+
+
+def _supabase_env():
+    url = os.environ.get('VITE_SUPABASE_URL') or os.environ.get('SUPABASE_URL')
+    key = (
+        os.environ.get('SUPABASE_SERVICE_ROLE_KEY')
+        or os.environ.get('VITE_SUPABASE_PUBLISHABLE_KEY')
+        or os.environ.get('SUPABASE_ANON_KEY')
+    )
+    if not url or not key:
+        raise ConfigError(
+            'CC Tax database is not configured. Set VITE_SUPABASE_URL and a Supabase key.'
+        )
+    return url.rstrip('/'), key
+
+
+def _get(table, query):
+    url, key = _supabase_env()
+    req = urllib.request.Request(
+        f'{url}/rest/v1/{table}?{query}',
+        headers={
+            'apikey': key,
+            'Authorization': f'Bearer {key}',
+            'Accept': 'application/json',
+        },
+    )
+    with urllib.request.urlopen(req) as resp:
+        return json.loads(resp.read().decode())
+
+
+def load_stored_client(client_id, year):
+    """Load one CC Tax client and one tax-year draft into a generator config."""
+    clients = _get('clients', f'id=eq.{urllib.parse.quote(client_id)}&select=*')
+    if not clients:
+        raise ConfigError(f'No CC Tax client {client_id}')
+    client = clients[0]
+    returns = _get(
+        'tax_returns',
+        f'client_id=eq.{urllib.parse.quote(client_id)}&tax_year=eq.{int(year)}&select=*',
+    )
+    if not returns:
+        raise ConfigError(f'No CC Tax tax return for client {client_id} year {year}')
+    return config_from_stored(client, returns[0], year)
+
+
+def config_from_stored(client, tax_return, year):
+    wf = tax_return.get('workflow_state') or {}
+    if isinstance(wf, str):
+        wf = json.loads(wf)
+    filer_block = wf.get('filer') or {}
+    filing_status = client.get('filing_status') or filer_block.get('filing_status')
+    income_rows = wf.get('manual_income') or []
+    expense_rows = wf.get('entered_expenses') or []
+
+    gross = 0
+    for row in income_rows:
+        if row.get('type') == 'business_income':
+            gross += int(row.get('amount') or 0)
+
+    schedule_c = {'gross_receipts': gross}
+    part_v = []
+    unallocated = []
+    for row in expense_rows:
+        treatment = row.get('treatment')
+        amount = int(row.get('amount') or 0)
+        category = row.get('category') or ''
+        if treatment == 'personal_not_deductible':
+            continue
+        if treatment == 'mixed_unallocated':
+            unallocated.append(category)
+            continue
+        if treatment == 'business_or_asset':
+            unallocated.append(category)
+            continue
+        if treatment == 'business_meals_50pct_rule':
+            # Notes say the sheet amount is the meal total; the 50% rule applies.
+            schedule_c['meals_50pct'] = schedule_c.get('meals_50pct', 0) + (amount // 2)
+            continue
+        if treatment == 'business_100pct':
+            percent = row.get('business_use_percent')
+            if percent is None or int(percent) != 100:
+                unallocated.append(category)
+                continue
+            line = BUSINESS_100_LINE.get(category)
+            if line:
+                schedule_c[line] = schedule_c.get(line, 0) + amount
+            else:
+                part_v.append({'description': category, 'amount': amount})
+            continue
+        if treatment == 'business':
+            line = BUSINESS_LINE.get(category)
+            if line:
+                schedule_c[line] = schedule_c.get(line, 0) + amount
+            else:
+                part_v.append({'description': category, 'amount': amount})
+            continue
+        unallocated.append(category or treatment or 'unknown')
+
+    if part_v:
+        schedule_c['part_v_other'] = part_v
+
+    cfg = {
+        'client_id': str(client.get('id')),
+        'display_name': f"{client.get('first_name', '')} {client.get('last_name', '')}".strip(),
+        'filer': {
+            'first_name': client.get('first_name') or '',
+            'last_name': client.get('last_name') or '',
+            'ssn': None,
+            'filing_status': filing_status,
+            'occupation': client.get('occupation'),
+        },
+        'address': {
+            'street': client.get('street_address'),
+            'city': client.get('city'),
+            'state': client.get('state'),
+            'zip': client.get('zip'),
+        },
+        'schedule_c': {
+            'principal_business': client.get('occupation') or '',
+        },
+        'years': {int(year): {'schedule_c': schedule_c}},
+        'illinois': {'exemption_persons': 1},
+        '_unallocated_expenses': unallocated,
+        '_source': 'cc_tax_store',
+    }
+    return validate_config(cfg)
+
+
+def apply_generation_ssn(cfg, ssn_file=None):
+    """Apply an SSN supplied at generation time. Never reads one from the repo.
+
+    Sources, in order: --ssn-file outside the repository, then TAXGENERATOR_SSN.
+    The value is not printed.
+    """
+    raw = None
+    if ssn_file:
+        path = Path(ssn_file).expanduser().resolve()
+        repo = Path(__file__).resolve().parent.parent
+        if path == repo or repo in path.parents:
+            raise ConfigError('SSN file must be outside the repository')
+        if not path.is_file():
+            raise ConfigError('SSN file was not found')
+        raw = path.read_text().strip()
+    elif os.environ.get('TAXGENERATOR_SSN'):
+        raw = os.environ['TAXGENERATOR_SSN'].strip()
+    if not raw:
+        return cfg
+    digits = ''.join(ch for ch in raw if ch.isdigit())
+    if len(digits) != 9:
+        raise ConfigError('Supplied SSN must contain 9 digits')
+    cfg['filer']['ssn'] = f'{digits[:3]}-{digits[3:5]}-{digits[5:]}'
+    return cfg

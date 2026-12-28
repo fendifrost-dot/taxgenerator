@@ -78,6 +78,7 @@ def _build_d(computed):
         'partV_total':     sc.get('part_v_total', 0) if sc else 0,
         # Individual expense lines (legacy d-dict keys for fill_1040sc)
         'adv':            expenses.get('L8_advertising', 0),
+        'car':            expenses.get('L9_car_truck', 0),
         'contractLabor':  expenses.get('L11_contract_labor', 0),
         'depreciation':   expenses.get('L13_depreciation', 0),
         'insurance':      expenses.get('L15_insurance', 0),
@@ -286,6 +287,32 @@ def _restore_identity_module(mod_name, saved):
         mod = sys.modules[mod_name]
         for k, v in saved.items():
             setattr(mod, k, v)
+
+
+def generate_il1040_packet(cfg, year):
+    """Generate an original Illinois Form IL-1040 for 2023, 2024, or 2025."""
+    from fill_il1040 import fill_il1040
+    from .config import require_complete_identity
+    from .state_il import compute_il_original
+
+    require_complete_identity(cfg)
+    if year not in (2023, 2024, 2025):
+        raise ValueError(f'Original IL-1040 is supported for 2023-2025 only (got {year}).')
+    model = compute_il_original(cfg, year)
+    filer = cfg['filer']
+    addr = cfg['address']
+    identity = {
+        'name_first': filer['first_name'],
+        'name_last': filer['last_name'],
+        'ssn': filer['ssn'],
+        'address': addr.get('street', ''),
+        'apt': addr.get('apt', ''),
+        'city': addr.get('city', ''),
+        'state': addr.get('state', ''),
+        'zip': addr.get('zip', ''),
+        'filing_status': filer['filing_status'],
+    }
+    return fill_il1040(model, identity)
 
 
 def generate_il_amendment_packet(original_cfg, amended_cfg, year):

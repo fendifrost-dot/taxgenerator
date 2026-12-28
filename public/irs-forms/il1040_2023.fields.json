@@ -1,0 +1,1183 @@
+{
+  "form": "il1040",
+  "year": 2023,
+  "pdfFilename": "il1040_2023.pdf",
+  "fields": {
+    "Help": {
+      "id": "Help",
+      "page": 1,
+      "rect": [
+        59.9851,
+        772.7,
+        549.913,
+        786.577
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Help)"
+    },
+    "Fiscal year ending month": {
+      "id": "Fiscal year ending month",
+      "page": 1,
+      "rect": [
+        533.452,
+        721.815,
+        556.644,
+        733.571
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Fiscal year ending month)"
+    },
+    "Fiscal year ending year": {
+      "id": "Fiscal year ending year",
+      "page": 1,
+      "rect": [
+        559.742,
+        721.815,
+        582.934,
+        733.571
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Fiscal year ending year)"
+    },
+    "Your first name and initial": {
+      "id": "Your first name and initial",
+      "page": 1,
+      "rect": [
+        25.7269,
+        666.232,
+        191.259,
+        680.749
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Your first name and initial)"
+    },
+    "Your last name": {
+      "id": "Your last name",
+      "page": 1,
+      "rect": [
+        191.102,
+        665.498,
+        385.55,
+        680.209
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Your last name)"
+    },
+    "Year of birth": {
+      "id": "Year of birth",
+      "page": 1,
+      "rect": [
+        385.068,
+        666.44,
+        467.782,
+        680.187
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Year of birth)"
+    },
+    "Your social security number": {
+      "id": "Your social security number",
+      "page": 1,
+      "rect": [
+        468.27,
+        666.077,
+        588.265,
+        681.292
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Your social security number)"
+    },
+    "Your spouse's first name and initial": {
+      "id": "Your spouse's first name and initial",
+      "page": 1,
+      "rect": [
+        25.219,
+        638.557,
+        192.195,
+        652.303
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Your spouse's first name and initial)"
+    },
+    "Your spouse's last name": {
+      "id": "Your spouse's last name",
+      "page": 1,
+      "rect": [
+        190.919,
+        639.588,
+        386.02,
+        653.844
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Your spouse's last name)"
+    },
+    "Spouse year of birth": {
+      "id": "Spouse year of birth",
+      "page": 1,
+      "rect": [
+        386.52,
+        639.106,
+        467.17,
+        652.853
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Spouse year of birth)"
+    },
+    "Your spouse's social security number": {
+      "id": "Your spouse's social security number",
+      "page": 1,
+      "rect": [
+        467.762,
+        638.527,
+        587.25,
+        652.725
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Your spouse's social security number)"
+    },
+    "Mailing address (See instructions if foreign address)": {
+      "id": "Mailing address (See instructions if foreign address)",
+      "page": 1,
+      "rect": [
+        25.219,
+        608.75,
+        238.772,
+        626.052
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Mailing address (See instructions if foreign address))"
+    },
+    "Apartment number": {
+      "id": "Apartment number",
+      "page": 1,
+      "rect": [
+        238.999,
+        608.75,
+        319.218,
+        626.052
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Apartment number)"
+    },
+    "City": {
+      "id": "City",
+      "page": 1,
+      "rect": [
+        319.795,
+        608.75,
+        444.468,
+        626.052
+      ],
+      "type": "text",
+      "description": "Auto-extracted (City)"
+    },
+    "State": {
+      "id": "State",
+      "page": 1,
+      "rect": [
+        444.04,
+        608.75,
+        503.762,
+        626.052
+      ],
+      "type": "text",
+      "description": "Auto-extracted (State)"
+    },
+    "ZIP or Postal Code": {
+      "id": "ZIP or Postal Code",
+      "page": 1,
+      "rect": [
+        504.903,
+        608.75,
+        586.201,
+        626.052
+      ],
+      "type": "text",
+      "description": "Auto-extracted (ZIP or Postal Code)"
+    },
+    "Foreign Nation, if not the United States": {
+      "id": "Foreign Nation, if not the United States",
+      "page": 1,
+      "rect": [
+        23.6954,
+        581.54,
+        238.772,
+        595.287
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Foreign Nation, if not the United States)"
+    },
+    "County, (Illinois only)": {
+      "id": "County, (Illinois only)",
+      "page": 1,
+      "rect": [
+        238.862,
+        581.017,
+        343.299,
+        594.764
+      ],
+      "type": "text",
+      "description": "Auto-extracted (County, (Illinois only))"
+    },
+    "Email Address": {
+      "id": "Email Address",
+      "page": 1,
+      "rect": [
+        342.153,
+        581.016,
+        585.908,
+        594.763
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Email Address)"
+    },
+    "Filing status": {
+      "id": "Filing status",
+      "page": 1,
+      "rect": [
+        419.557,
+        568.054,
+        429.409,
+        578.81
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Filing status)"
+    },
+    "Check if someone can claim you as a dependent_ See instructions - You": {
+      "id": "Check if someone can claim you as a dependent. See instructions - You",
+      "page": 1,
+      "rect": [
+        418.123,
+        549.672,
+        429.137,
+        562.283
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check if someone can claim you as a dependent_ See instructions - You)"
+    },
+    "Check if someone can claim you as a dependent_ See instructions - Spouse": {
+      "id": "Check if someone can claim you as a dependent. See instructions - Spouse",
+      "page": 1,
+      "rect": [
+        454.486,
+        550.127,
+        465.064,
+        561.281
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Check if someone can claim you as a dependent_ See instructions - Spouse)"
+    },
+    "Resident": {
+      "id": "Resident",
+      "page": 1,
+      "rect": [
+        377.836,
+        533.517,
+        389.722,
+        544.601
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Resident)"
+    },
+    "Federally adjusted income": {
+      "id": "Federally adjusted income",
+      "page": 1,
+      "rect": [
+        491.253,
+        504.937,
+        563.835,
+        516.505
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Federally adjusted income)"
+    },
+    "Federally tax-exempt interest": {
+      "id": "Federally tax-exempt interest",
+      "page": 1,
+      "rect": [
+        491.253,
+        493.984,
+        563.835,
+        505.552
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Federally tax-exempt interest)"
+    },
+    "Other additions": {
+      "id": "Other additions",
+      "page": 1,
+      "rect": [
+        491.253,
+        482.049,
+        563.835,
+        493.617
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Other additions)"
+    },
+    "Total income": {
+      "id": "Total income",
+      "page": 1,
+      "rect": [
+        491.253,
+        470.962,
+        563.835,
+        482.53
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total income)"
+    },
+    "Social security benefits": {
+      "id": "Social security benefits",
+      "page": 1,
+      "rect": [
+        418.274,
+        431.384,
+        482.303,
+        444.72
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Social security benefits)"
+    },
+    "Illinois income tax overpayment": {
+      "id": "Illinois income tax overpayment",
+      "page": 1,
+      "rect": [
+        418.274,
+        410.949,
+        482.303,
+        425.056
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Illinois income tax overpayment)"
+    },
+    "Other subtractions": {
+      "id": "Other subtractions",
+      "page": 1,
+      "rect": [
+        418.274,
+        399.387,
+        481.148,
+        411.953
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Other subtractions)"
+    },
+    "Total of your subtractions": {
+      "id": "Total of your subtractions",
+      "page": 1,
+      "rect": [
+        491.575,
+        389.96,
+        563.502,
+        401.528
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total of your subtractions)"
+    },
+    "Illinois base income": {
+      "id": "Illinois base income",
+      "page": 1,
+      "rect": [
+        492.083,
+        378.009,
+        564.01,
+        389.577
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Illinois base income)"
+    },
+    "Exemption amount": {
+      "id": "Exemption amount",
+      "page": 1,
+      "rect": [
+        418.551,
+        349.751,
+        479.241,
+        361.319
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Exemption amount)"
+    },
+    "65 or older - you": {
+      "id": "65 or older - you",
+      "page": 1,
+      "rect": [
+        162.67,
+        341.536,
+        172.267,
+        350.573
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (65 or older - you)"
+    },
+    "65 or older - spouse": {
+      "id": "65 or older - spouse",
+      "page": 1,
+      "rect": [
+        211.27,
+        341.7,
+        219.231,
+        350.737
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (65 or older - spouse)"
+    },
+    "65 or older exemption amount": {
+      "id": "65 or older exemption amount",
+      "page": 1,
+      "rect": [
+        418.551,
+        339.551,
+        479.241,
+        351.119
+      ],
+      "type": "text",
+      "description": "Auto-extracted (65 or older exemption amount)"
+    },
+    "Legally blind - you": {
+      "id": "Legally blind - you",
+      "page": 1,
+      "rect": [
+        162.67,
+        330.097,
+        172.267,
+        339.134
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Legally blind - you)"
+    },
+    "Legally blind - spouse": {
+      "id": "Legally blind - spouse",
+      "page": 1,
+      "rect": [
+        210.616,
+        329.425,
+        219.231,
+        338.497
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Legally blind - spouse)"
+    },
+    "Legally blind exemption amount": {
+      "id": "Legally blind exemption amount",
+      "page": 1,
+      "rect": [
+        418.551,
+        328.637,
+        479.241,
+        339.697
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Legally blind exemption amount)"
+    },
+    "Claiming dependents": {
+      "id": "Claiming dependents",
+      "page": 1,
+      "rect": [
+        418.551,
+        306.423,
+        479.241,
+        317.991
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Claiming dependents)"
+    },
+    "Exemption allowance": {
+      "id": "Exemption allowance",
+      "page": 1,
+      "rect": [
+        503.677,
+        296.163,
+        564.419,
+        308.238
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Exemption allowance)"
+    },
+    "Illinois net income from Schedule NR": {
+      "id": "Illinois net income from Schedule NR",
+      "page": 1,
+      "rect": [
+        496.872,
+        257.221,
+        564.217,
+        268.789
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Illinois net income from Schedule NR)"
+    },
+    "Multiply residency rate": {
+      "id": "Multiply residency rate",
+      "page": 1,
+      "rect": [
+        496.872,
+        236.786,
+        564.217,
+        248.354
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Multiply residency rate)"
+    },
+    "Recapture of investment tax credits": {
+      "id": "Recapture of investment tax credits",
+      "page": 1,
+      "rect": [
+        496.872,
+        224.494,
+        564.217,
+        236.062
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Recapture of investment tax credits)"
+    },
+    "Income tax": {
+      "id": "Income tax",
+      "page": 1,
+      "rect": [
+        496.872,
+        213.186,
+        564.217,
+        224.754
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Income tax)"
+    },
+    "Income tax paid to another state": {
+      "id": "Income tax paid to another state",
+      "page": 1,
+      "rect": [
+        419.765,
+        186.669,
+        479.591,
+        198.237
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Income tax paid to another state)"
+    },
+    "Schedule ICR": {
+      "id": "Schedule ICR",
+      "page": 1,
+      "rect": [
+        419.38,
+        164.406,
+        479.206,
+        175.974
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Schedule ICR)"
+    },
+    "Credit amount from Schedule 1299-C": {
+      "id": "Credit amount from Schedule 1299-C",
+      "page": 1,
+      "rect": [
+        419.38,
+        154.107,
+        479.206,
+        165.675
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Credit amount from Schedule 1299-C)"
+    },
+    "Total of your credits": {
+      "id": "Total of your credits",
+      "page": 1,
+      "rect": [
+        497.444,
+        142.824,
+        565.099,
+        154.392
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total of your credits)"
+    },
+    "Tax after nonrefundable credits": {
+      "id": "Tax after nonrefundable credits",
+      "page": 1,
+      "rect": [
+        497.444,
+        131.697,
+        565.099,
+        143.265
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Tax after nonrefundable credits)"
+    },
+    "Household employment tax": {
+      "id": "Household employment tax",
+      "page": 1,
+      "rect": [
+        497.666,
+        104.024,
+        565.012,
+        115.593
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Household employment tax)"
+    },
+    "Use tax": {
+      "id": "Use tax",
+      "page": 1,
+      "rect": [
+        497.339,
+        82.4242,
+        564.685,
+        93.9924
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Use tax)"
+    },
+    "Compassionate Use of Medical Cannabis Program Act": {
+      "id": "Compassionate Use of Medical Cannabis Program Act",
+      "page": 1,
+      "rect": [
+        497.666,
+        71.3332,
+        565.012,
+        82.9014
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Compassionate Use of Medical Cannabis Program Act)"
+    },
+    "Total Tax": {
+      "id": "Total Tax",
+      "page": 1,
+      "rect": [
+        497.666,
+        58.9332,
+        565.012,
+        70.5014
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total Tax)"
+    },
+    "Total tax from Page 1": {
+      "id": "Total tax from Page 1",
+      "page": 2,
+      "rect": [
+        495.538,
+        726.156,
+        561.128,
+        737.251
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total tax from Page 1)"
+    },
+    "Illinois Income Tax withheld": {
+      "id": "Illinois Income Tax withheld",
+      "page": 2,
+      "rect": [
+        412.941,
+        698.337,
+        476.341,
+        709.905
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Illinois Income Tax withheld)"
+    },
+    "Estimated payments": {
+      "id": "Estimated payments",
+      "page": 2,
+      "rect": [
+        412.941,
+        673.192,
+        476.341,
+        684.76
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Estimated payments)"
+    },
+    "Pass-through withholding": {
+      "id": "Pass-through withholding",
+      "page": 2,
+      "rect": [
+        412.941,
+        660.418,
+        476.341,
+        671.986
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Pass-through withholding)"
+    },
+    "Pass-through entity tax credit": {
+      "id": "Pass-through entity tax credit",
+      "page": 2,
+      "rect": [
+        412.941,
+        648.997,
+        476.341,
+        660.565
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Pass-through entity tax credit)"
+    },
+    "Earned Income Credit from Schedule IL-E/EIC": {
+      "id": "Earned Income Credit from Schedule IL-E/EIC",
+      "page": 2,
+      "rect": [
+        412.941,
+        636.171,
+        476.341,
+        647.739
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Earned Income Credit from Schedule IL-E/EIC)"
+    },
+    "Total payments and refundable credit": {
+      "id": "Total payments and refundable credit",
+      "page": 2,
+      "rect": [
+        497.292,
+        623.734,
+        563.311,
+        635.302
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total payments and refundable credit)"
+    },
+    "If Line 30 is greater": {
+      "id": "If Line 30 is greater",
+      "page": 2,
+      "rect": [
+        495.874,
+        593.304,
+        561.893,
+        604.872
+      ],
+      "type": "text",
+      "description": "Auto-extracted (If Line 30 is greater)"
+    },
+    "If Line 24 is greater": {
+      "id": "If Line 24 is greater",
+      "page": 2,
+      "rect": [
+        496.382,
+        580.197,
+        562.401,
+        591.765
+      ],
+      "type": "text",
+      "description": "Auto-extracted (If Line 24 is greater)"
+    },
+    "Late-payment penalty for underpayment": {
+      "id": "Late-payment penalty for underpayment",
+      "page": 2,
+      "rect": [
+        416.792,
+        553.984,
+        479.537,
+        565.552
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Late-payment penalty for underpayment)"
+    },
+    "Farming": {
+      "id": "Farming",
+      "page": 2,
+      "rect": [
+        63.3378,
+        540.631,
+        72.346,
+        549.022
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Farming)"
+    },
+    "Nursing home": {
+      "id": "Nursing home",
+      "page": 2,
+      "rect": [
+        63.6651,
+        527.848,
+        72.6733,
+        536.075
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Nursing home)"
+    },
+    "Annualized": {
+      "id": "Annualized",
+      "page": 2,
+      "rect": [
+        63.9923,
+        515.849,
+        73.0005,
+        523.749
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Annualized)"
+    },
+    "Not required to file last year": {
+      "id": "Not required to file last year",
+      "page": 2,
+      "rect": [
+        63.8832,
+        491.013,
+        72.7279,
+        498.312
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Not required to file last year)"
+    },
+    "Voluntary charitable donations": {
+      "id": "Voluntary charitable donations",
+      "page": 2,
+      "rect": [
+        416.407,
+        478.489,
+        479.152,
+        490.057
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Voluntary charitable donations)"
+    },
+    "Total penalty and donations": {
+      "id": "Total penalty and donations",
+      "page": 2,
+      "rect": [
+        495.874,
+        466.054,
+        562.547,
+        477.622
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Total penalty and donations)"
+    },
+    "Overpayment amount": {
+      "id": "Overpayment amount",
+      "page": 2,
+      "rect": [
+        497.0,
+        425.662,
+        563.673,
+        437.758
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Overpayment amount)"
+    },
+    "Refunded to you": {
+      "id": "Refunded to you",
+      "page": 2,
+      "rect": [
+        497.0,
+        413.244,
+        563.673,
+        425.32
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Refunded to you)"
+    },
+    "Refund Method": {
+      "id": "Refund Method",
+      "page": 2,
+      "rect": [
+        63.224,
+        329.734,
+        72.9158,
+        338.844
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Refund Method)"
+    },
+    "Bank routing number": {
+      "id": "Bank routing number",
+      "page": 2,
+      "rect": [
+        249.617,
+        365.707,
+        385.378,
+        380.28
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Bank routing number)"
+    },
+    "Checking/Savings Account": {
+      "id": "Checking/Savings Account",
+      "page": 2,
+      "rect": [
+        473.848,
+        365.028,
+        490.009,
+        379.71
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Checking/Savings Account)"
+    },
+    "Bank account number": {
+      "id": "Bank account number",
+      "page": 2,
+      "rect": [
+        249.617,
+        347.244,
+        505.179,
+        362.143
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Bank account number)"
+    },
+    "Amount to be credited forwarded": {
+      "id": "Amount to be credited forwarded",
+      "page": 2,
+      "rect": [
+        496.385,
+        317.533,
+        563.058,
+        327.648
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Amount to be credited forwarded)"
+    },
+    "Amount you owe": {
+      "id": "Amount you owe",
+      "page": 2,
+      "rect": [
+        495.877,
+        277.569,
+        562.55,
+        287.683
+      ],
+      "type": "text",
+      "description": "Auto-extracted (Amount you owe)"
+    },
+    "IDORshareincome information": {
+      "id": "IDORshareincome information",
+      "page": 2,
+      "rect": [
+        53.3399,
+        243.025,
+        61.2862,
+        251.916
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (IDORshareincome information)"
+    },
+    "YourSignatureDate": {
+      "id": "YourSignatureDate",
+      "page": 2,
+      "rect": [
+        191.004,
+        154.258,
+        252.034,
+        167.686
+      ],
+      "type": "text",
+      "description": "Auto-extracted (YourSignatureDate)"
+    },
+    "SpouseSignatureDate": {
+      "id": "SpouseSignatureDate",
+      "page": 2,
+      "rect": [
+        385.116,
+        153.258,
+        455.835,
+        166.686
+      ],
+      "type": "text",
+      "description": "Auto-extracted (SpouseSignatureDate)"
+    },
+    "DaytimeAreaCode": {
+      "id": "DaytimeAreaCode",
+      "page": 2,
+      "rect": [
+        466.19,
+        154.258,
+        486.595,
+        168.194
+      ],
+      "type": "text",
+      "description": "Auto-extracted (DaytimeAreaCode)"
+    },
+    "DaytimePhoneNumber": {
+      "id": "DaytimePhoneNumber",
+      "page": 2,
+      "rect": [
+        491.805,
+        153.75,
+        588.651,
+        167.178
+      ],
+      "type": "text",
+      "description": "Auto-extracted (DaytimePhoneNumber)"
+    },
+    "PreparerName": {
+      "id": "PreparerName",
+      "page": 2,
+      "rect": [
+        70.283,
+        127.12,
+        252.192,
+        140.548
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PreparerName)"
+    },
+    "PreparerSignatureDate": {
+      "id": "PreparerSignatureDate",
+      "page": 2,
+      "rect": [
+        385.116,
+        126.319,
+        455.835,
+        139.747
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PreparerSignatureDate)"
+    },
+    "CheckBoxSelfEmployed": {
+      "id": "CheckBoxSelfEmployed",
+      "page": 2,
+      "rect": [
+        461.806,
+        139.915,
+        473.242,
+        151.97
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (CheckBoxSelfEmployed)"
+    },
+    "PreparerPTIN": {
+      "id": "PreparerPTIN",
+      "page": 2,
+      "rect": [
+        514.363,
+        127.447,
+        588.118,
+        140.875
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PreparerPTIN)"
+    },
+    "PreparerFirmName": {
+      "id": "PreparerFirmName",
+      "page": 2,
+      "rect": [
+        146.6,
+        112.262,
+        381.745,
+        125.69
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PreparerFirmName)"
+    },
+    "PreparerFirmFEIN": {
+      "id": "PreparerFirmFEIN",
+      "page": 2,
+      "rect": [
+        459.75,
+        111.36,
+        586.159,
+        124.789
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PreparerFirmFEIN)"
+    },
+    "PreparerFirmAddress": {
+      "id": "PreparerFirmAddress",
+      "page": 2,
+      "rect": [
+        146.6,
+        96.5679,
+        381.745,
+        109.997
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PreparerFirmAddress)"
+    },
+    "PreparerFirmAreaCode": {
+      "id": "PreparerFirmAreaCode",
+      "page": 2,
+      "rect": [
+        465.354,
+        96.7763,
+        487.909,
+        109.169
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PreparerFirmAreaCode)"
+    },
+    "PreparerFirmPhoneNumber": {
+      "id": "PreparerFirmPhoneNumber",
+      "page": 2,
+      "rect": [
+        491.703,
+        95.0972,
+        588.004,
+        110.575
+      ],
+      "type": "text",
+      "description": "Auto-extracted (PreparerFirmPhoneNumber)"
+    },
+    "ThirdPartyName": {
+      "id": "ThirdPartyName",
+      "page": 2,
+      "rect": [
+        71.2988,
+        59.9238,
+        301.287,
+        73.351
+      ],
+      "type": "text",
+      "description": "Auto-extracted (ThirdPartyName)"
+    },
+    "ThirdPartyAreaCode": {
+      "id": "ThirdPartyAreaCode",
+      "page": 2,
+      "rect": [
+        308.402,
+        61.5872,
+        328.824,
+        73.9987
+      ],
+      "type": "text",
+      "description": "Auto-extracted (ThirdPartyAreaCode)"
+    },
+    "ThirdPartyPhoneNumber": {
+      "id": "ThirdPartyPhoneNumber",
+      "page": 2,
+      "rect": [
+        334.152,
+        59.9238,
+        459.1,
+        74.8916
+      ],
+      "type": "text",
+      "description": "Auto-extracted (ThirdPartyPhoneNumber)"
+    },
+    "Department may discuss": {
+      "id": "Department may discuss",
+      "page": 2,
+      "rect": [
+        459.846,
+        83.6281,
+        471.79,
+        95.174
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Department may discuss)"
+    },
+    "Reset": {
+      "id": "Reset",
+      "page": 2,
+      "rect": [
+        237.457,
+        0.189529,
+        300.963,
+        22.1563
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Reset)"
+    },
+    "Print": {
+      "id": "Print",
+      "page": 2,
+      "rect": [
+        313.307,
+        0.189529,
+        376.813,
+        22.1563
+      ],
+      "type": "checkbox",
+      "description": "Auto-extracted (Print)"
+    }
+  }
+}
