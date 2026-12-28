@@ -145,9 +145,13 @@ def config_from_stored(client, tax_return, year):
         schedule_c['vehicle_no_personal_use'] = True
 
     birth_year = None
+    date_of_birth = None
     dob = client.get('date_of_birth')
     if dob:
-        birth_year = str(dob)[:4]
+        raw = str(dob)
+        birth_year = raw[:4]
+        if len(raw) >= 10 and raw[4] == '-':
+            date_of_birth = f'{raw[5:7]}/{raw[8:10]}/{raw[0:4]}'
     filer_block_birth = filer_block.get('birth_year')
     if filer_block_birth:
         birth_year = str(filer_block_birth)
@@ -163,7 +167,9 @@ def config_from_stored(client, tax_return, year):
             'filing_status': filing_status,
             'occupation': client.get('occupation'),
             'birth_year': birth_year,
+            'date_of_birth': date_of_birth,
         },
+        'digital_assets': wf.get('digital_assets') or filer_block.get('digital_assets'),
         'address': {
             'street': client.get('street_address'),
             'city': client.get('city'),

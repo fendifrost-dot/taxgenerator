@@ -196,6 +196,11 @@ def fill_1040_2023(d):
     if fs not in FS_KEYS:
         raise ValueError(f'2023 Form 1040 filing_status is unknown: {fs!r}')
     put_check(FS_KEYS[fs])
+    digital = str(d.get('digital_assets') or '').lower()
+    if digital == 'yes':
+        page1.append((505.0, 508.0, 'X', 11))
+    elif digital == 'no':
+        page1.append((541.0, 508.0, 'X', 11))
 
     put_text('p1.L8', fmt_money(d['net_profit']), align='right', x_pad=2)
     put_text('p1.L9', fmt_money(d['net_profit']), align='right', x_pad=2)
