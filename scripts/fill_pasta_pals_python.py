@@ -864,13 +864,15 @@ def fill_1040sc(d):
         page1 += _comb_from_leaf('f1_6_0', 9, EIN)
         _check_leaf('c1_1_0')  # F Cash
         _check_leaf('c1_2_0')  # G Yes
-        if str(MADE_PAYMENTS_1099).lower() == 'yes':
+        made_1099 = str(MADE_PAYMENTS_1099 or '').lower()
+        filed_1099 = str(FILED_1099S or '').lower()
+        if made_1099 == 'yes':
             _check_leaf('c1_4_0')  # I Yes
-            if str(FILED_1099S).lower() == 'yes':
+            if filed_1099 == 'yes':
                 _check_leaf('c1_5_0')  # J Yes
-            else:
+            elif filed_1099 == 'no':
                 _check_leaf('c1_5_1')  # J No
-        else:
+        elif made_1099 == 'no':
             _check_leaf('c1_4_1')  # I No
     else:
         page1 += comb_draws(446.4, 576.0, 9, 687.5, TAXPAYER_SSN)   # SSN comb
@@ -881,15 +883,17 @@ def fill_1040sc(d):
         # Columns: Yes x=517 / No x=553.  Rows: question I y=564, question J y=552.
         page1.append((169, 599, 'X', 11))   # F Cash
         page1.append((517, 588, 'X', 11))   # G Yes
-        if str(MADE_PAYMENTS_1099).lower() == 'yes':
-            page1.append((517, 564, 'X', 11))   # I Yes (made payments requiring 1099)
-            # Question J only applies when I = Yes
-            if str(FILED_1099S).lower() == 'yes':
-                page1.append((517, 552, 'X', 11))   # J Yes (filed required 1099s)
-            else:
+        made_1099 = str(MADE_PAYMENTS_1099 or '').lower()
+        filed_1099 = str(FILED_1099S or '').lower()
+        if made_1099 == 'yes':
+            page1.append((517, 564, 'X', 11))   # I Yes
+            # Question J only when the filing answer is stored.
+            if filed_1099 == 'yes':
+                page1.append((517, 552, 'X', 11))   # J Yes
+            elif filed_1099 == 'no':
                 page1.append((553, 552, 'X', 11))   # J No
-        else:
-            page1.append((553, 564, 'X', 11))   # I No — leave J blank (N/A)
+        elif made_1099 == 'no':
+            page1.append((553, 564, 'X', 11))   # I No
 
     # Income (right column)
     put('p1.L1', fmt(d['gross']), align='right', x_pad=2)
@@ -927,7 +931,17 @@ def fill_1040sc(d):
     # Totals
     put('p1.L28', fmt(d['total_expenses']), align='right', x_pad=2)
     put('p1.L29', fmt(d['net_profit']), align='right', x_pad=2)
-    put('p1.L31', fmt(d['net_profit']), align='right', x_pad=2)
+    # 2024 LINE_MAPS send L31 to the line-30 square-footage box. Pasta Pals
+    # 2024 stays on that map so its packet bytes do not change. Other 2024
+    # clients write net profit on the actual line 31 box (f1_46_0).
+    if yr == 2024 and d.get('client_id') != 'pasta_pals':
+        fld = fields.get('f1_46_0')
+        if fld and d.get('net_profit'):
+            r = fld['rect']
+            txt = fmt(d['net_profit'])
+            page1.append((r[2] - stringWidthH(txt, 10) - 2, baseline_for(r, 10), txt, 10))
+    else:
+        put('p1.L31', fmt(d['net_profit']), align='right', x_pad=2)
 
     # Page 2 Part V — itemized other expenses
     p2_partv = [(k, fld['rect']) for k, fld in fields.items()
@@ -937,7 +951,8 @@ def fill_1040sc(d):
         d.get('partV_software') or d.get('partV_education') or d.get('partV_mailbox_az')
         or d.get('partV_mailbox_il') or d.get('partV_domain') or d.get('partV_misc')
     )
-    if d.get('partV_items') and (yr == 2023 or not pasta_partv):
+    use_own_partv = d.get('client_id') != 'pasta_pals'
+    if d.get('partV_items') and (yr == 2023 or use_own_partv or not pasta_partv):
         # 2023 already itemizes the stored Part V rows. Later years keep the
         # Pasta Pals labels when those buckets are present, so 2024 stays frozen.
         # Other clients list their own Part V rows instead of blank Pasta labels.
@@ -971,8 +986,11 @@ def fill_1040sc(d):
     # Line 48 Total Other Expenses — for 2025 use the explicit map (f2_33_0
     # at Y=36, the bottom of page 2). For 2024 keep legacy heuristic search
     # to preserve frozen 2024 output.
-    if yr in (2023, 2025):
+    if yr in (2023, 2025) or (yr == 2024 and d.get('client_id') != 'pasta_pals'):
         rect = get_rect('1040sc', yr, 'p2.L48')
+        if rect is None and yr == 2024:
+            fld = fields.get('f2_33_0')
+            rect = fld['rect'] if fld else None
         if rect is not None:
             txt = fmt(d['partV_total'])
             x = rect[2] - stringWidthH(txt, 10) - 2
@@ -986,6 +1004,12 @@ def fill_1040sc(d):
             txt = fmt(d['partV_total'])
             x = r[2] - len(txt) * 10 * 0.50 - 2
             page2.append((x, baseline_for(r, 10), txt, 10))
+
+    # Part IV line 45: stored 100% business vehicle use supports "No"
+    # personal use. Other Part IV answers stay blank when not stored.
+    if d.get('vehicle_no_personal_use') and d.get('car'):
+        no_box_y = 350.3 if yr == 2023 else 349.8
+        page2.append((541.0, no_box_y + 1, 'X', 10))
 
     overlays = {0: make_overlay(612, 792, page1)}
     if page2:

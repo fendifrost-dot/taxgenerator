@@ -166,6 +166,15 @@ def _print_draft(cfg, year):
             print(f"  - {field}")
     else:
         print("Identity fields are present.")
+    print("QBI deduction not computed. Missing stored facts:")
+    for fact in (
+        "prior-year qualified business net loss carryforward",
+        "qualified REIT dividends and publicly traded partnership income",
+        "self-employed health insurance deduction",
+        "self-employed retirement plan contributions",
+        "agricultural or horticultural cooperative patronage",
+    ):
+        print(f"  - {fact}")
     unallocated = cfg.get('_unallocated_expenses') or []
     if unallocated:
         print("Expenses left unallocated (no stored treatment to deduct them):")

@@ -92,6 +92,13 @@ def config_from_stored(client, tax_return, year):
     schedule_c = {'gross_receipts': gross}
     part_v = []
     unallocated = []
+    vehicle_rows_100 = 0
+    vehicle_rows_other = 0
+    vehicle_categories = {
+        'Car & Gas (Fuel)',
+        'Vehicle Repairs, Oil & Tires',
+        'Auto Insurance, Tolls & Parking',
+    }
     for row in expense_rows:
         treatment = row.get('treatment')
         amount = int(row.get('amount') or 0)
@@ -112,7 +119,11 @@ def config_from_stored(client, tax_return, year):
             percent = row.get('business_use_percent')
             if percent is None or int(percent) != 100:
                 unallocated.append(category)
+                if category in vehicle_categories:
+                    vehicle_rows_other += 1
                 continue
+            if category in vehicle_categories:
+                vehicle_rows_100 += 1
             line = BUSINESS_100_LINE.get(category)
             if line:
                 schedule_c[line] = schedule_c.get(line, 0) + amount
@@ -130,6 +141,8 @@ def config_from_stored(client, tax_return, year):
 
     if part_v:
         schedule_c['part_v_other'] = part_v
+    if vehicle_rows_100 and not vehicle_rows_other:
+        schedule_c['vehicle_no_personal_use'] = True
 
     cfg = {
         'client_id': str(client.get('id')),

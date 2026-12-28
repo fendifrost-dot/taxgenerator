@@ -44,8 +44,8 @@ def _identity_from_config(cfg):
         'BIZ_CSZ':        sc.get('biz_csz', ''),
         'PRINCIPAL_BUSINESS': sc.get('principal_business', ''),
         'NAICS_CODE':     sc.get('naics_code', ''),
-        'MADE_PAYMENTS_1099': sc.get('made_payments_requiring_1099', 'yes'),
-        'FILED_1099S':    sc.get('filed_required_1099s', 'no'),
+        'MADE_PAYMENTS_1099': sc.get('made_payments_requiring_1099'),
+        'FILED_1099S':    sc.get('filed_required_1099s'),
     }
 
 
@@ -141,6 +141,9 @@ def generate_packet(cfg, year):
         )
     computed = compute_individual_return(cfg, year)
     d = _build_d(computed)
+    d['client_id'] = cfg.get('client_id')
+    year_sc = (cfg.get('years') or {}).get(year, {}).get('schedule_c') or {}
+    d['vehicle_no_personal_use'] = bool(year_sc.get('vehicle_no_personal_use'))
 
     identity = _identity_from_config(cfg)
     saved = _set_identity(fpp, identity)
