@@ -156,6 +156,7 @@ class IllinoisOriginalTests(unittest.TestCase):
             "Office Supplies & Equipment",
             "Car & Gas (Fuel)",
         ])
+        self.assertFalse(cfg["years"][2024]["schedule_c"].get("vehicle_no_personal_use"))
 
     def test_ssn_file_must_be_outside_repo_and_is_not_required_for_draft(self):
         cfg = validate_config({
