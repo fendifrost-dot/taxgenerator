@@ -9,7 +9,7 @@ from .config import (
 )
 from .forms import (generate_packet, generate_amendment_packet,
                     generate_il_amendment_packet, generate_il1040_packet)
-from .stored_client import load_stored_client
+from .stored_client import load_stored_client, apply_generation_ssn
 
 PACKET_YEARS = (2023, 2024, 2025)
 SUPPORTED_YEARS = (2023, 2024, 2025)
@@ -45,6 +45,9 @@ def main(argv=None):
     parser.add_argument('--filename', default=None,
                         help='Output filename. Default: {client_id}_{year}_RETURN.pdf '
                              '(or {client_id}_{year}_1040X.pdf in --amend mode)')
+    parser.add_argument('--ssn-file', default=None,
+                        help='Path outside the repository to a file containing the '
+                             'full SSN for this generation only. The SSN is not logged.')
     args = parser.parse_args(argv)
 
     if args.amend and not args.original:
@@ -67,6 +70,13 @@ def main(argv=None):
     except Exception as e:
         print(f"Config error: could not load stored client ({e.__class__.__name__})", file=sys.stderr)
         return 2
+
+    if not args.draft:
+        try:
+            cfg = apply_generation_ssn(cfg, args.ssn_file)
+        except ConfigError as e:
+            print(f"Config error: {e}", file=sys.stderr)
+            return 2
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -156,10 +166,16 @@ def _print_draft(cfg, year):
             print(f"  - {field}")
     else:
         print("Identity fields are present.")
+    unallocated = cfg.get('_unallocated_expenses') or []
+    if unallocated:
+        print("Expenses left unallocated (no stored treatment to deduct them):")
+        for category in unallocated:
+            print(f"  - {category}")
     if year not in PACKET_YEARS:
         print(f"Packet generation is not available for {year}.")
     elif not identity_complete(cfg):
         print("Packet generation is blocked until identity is complete.")
+        print("Supply the full SSN at generation time with --ssn-file or TAXGENERATOR_SSN.")
     else:
         print("Re-run without --draft to generate a packet for this year.")
     print("No return packet was written.")

@@ -8,6 +8,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 from .config import ConfigError, validate_config
 
@@ -18,6 +19,16 @@ BUSINESS_LINE = {
     'Legal, CPA & Professional Fees': 'legal_professional',
     'Business Insurance & Licenses': 'insurance',
     'Travel (Flights, Hotels, Rides)': 'travel',
+}
+
+# 100% business-use rows. Vehicle categories use actual costs on Schedule C
+# line 9. No mileage is stored, so standard mileage is not added.
+BUSINESS_100_LINE = {
+    'Home / Office Rent & Lease': 'rent_other',
+    'Utilities (Electric, Gas, Water)': 'utilities',
+    'Car & Gas (Fuel)': 'car_truck',
+    'Vehicle Repairs, Oil & Tires': 'car_truck',
+    'Auto Insurance, Tolls & Parking': 'car_truck',
 }
 
 
@@ -97,6 +108,17 @@ def config_from_stored(client, tax_return, year):
             # Notes say the sheet amount is the meal total; the 50% rule applies.
             schedule_c['meals_50pct'] = schedule_c.get('meals_50pct', 0) + (amount // 2)
             continue
+        if treatment == 'business_100pct':
+            percent = row.get('business_use_percent')
+            if percent is None or int(percent) != 100:
+                unallocated.append(category)
+                continue
+            line = BUSINESS_100_LINE.get(category)
+            if line:
+                schedule_c[line] = schedule_c.get(line, 0) + amount
+            else:
+                part_v.append({'description': category, 'amount': amount})
+            continue
         if treatment == 'business':
             line = BUSINESS_LINE.get(category)
             if line:
@@ -134,3 +156,29 @@ def config_from_stored(client, tax_return, year):
         '_source': 'cc_tax_store',
     }
     return validate_config(cfg)
+
+
+def apply_generation_ssn(cfg, ssn_file=None):
+    """Apply an SSN supplied at generation time. Never reads one from the repo.
+
+    Sources, in order: --ssn-file outside the repository, then TAXGENERATOR_SSN.
+    The value is not printed.
+    """
+    raw = None
+    if ssn_file:
+        path = Path(ssn_file).expanduser().resolve()
+        repo = Path(__file__).resolve().parent.parent
+        if path == repo or repo in path.parents:
+            raise ConfigError('SSN file must be outside the repository')
+        if not path.is_file():
+            raise ConfigError('SSN file was not found')
+        raw = path.read_text().strip()
+    elif os.environ.get('TAXGENERATOR_SSN'):
+        raw = os.environ['TAXGENERATOR_SSN'].strip()
+    if not raw:
+        return cfg
+    digits = ''.join(ch for ch in raw if ch.isdigit())
+    if len(digits) != 9:
+        raise ConfigError('Supplied SSN must contain 9 digits')
+    cfg['filer']['ssn'] = f'{digits[:3]}-{digits[3:5]}-{digits[5:]}'
+    return cfg

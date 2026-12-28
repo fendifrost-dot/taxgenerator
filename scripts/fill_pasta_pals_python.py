@@ -902,6 +902,10 @@ def fill_1040sc(d):
 
     # Expenses LEFT column
     put('p1.L8', fmt(d['adv']), align='right', x_pad=2)
+    # Draw actual car-and-truck costs only when present. A zero leaves the
+    # line blank, which keeps the frozen Pasta Pals 2024 Schedule C unchanged.
+    if d.get('car'):
+        put('p1.L9', fmt(d['car']), align='right', x_pad=2)
     put('p1.L11', fmt(d['contractLabor']), align='right', x_pad=2)
     put('p1.L13', fmt(d['depreciation']), align='right', x_pad=2)
     put('p1.L15', fmt(d['insurance']), align='right', x_pad=2)
@@ -929,7 +933,14 @@ def fill_1040sc(d):
     p2_partv = [(k, fld['rect']) for k, fld in fields.items()
                 if fld.get('page') == 2 and 'PartVTable' in fld.get('id', '')
                 and fld.get('type') == 'text']
-    if yr == 2023 and d.get('partV_items'):
+    pasta_partv = (
+        d.get('partV_software') or d.get('partV_education') or d.get('partV_mailbox_az')
+        or d.get('partV_mailbox_il') or d.get('partV_domain') or d.get('partV_misc')
+    )
+    if d.get('partV_items') and (yr == 2023 or not pasta_partv):
+        # 2023 already itemizes the stored Part V rows. Later years keep the
+        # Pasta Pals labels when those buckets are present, so 2024 stays frozen.
+        # Other clients list their own Part V rows instead of blank Pasta labels.
         parv_items = [(it.get('description', ''), it.get('amount', 0))
                       for it in d['partV_items']]
     else:

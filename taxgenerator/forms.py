@@ -78,6 +78,7 @@ def _build_d(computed):
         'partV_total':     sc.get('part_v_total', 0) if sc else 0,
         # Individual expense lines (legacy d-dict keys for fill_1040sc)
         'adv':            expenses.get('L8_advertising', 0),
+        'car':            expenses.get('L9_car_truck', 0),
         'contractLabor':  expenses.get('L11_contract_labor', 0),
         'depreciation':   expenses.get('L13_depreciation', 0),
         'insurance':      expenses.get('L15_insurance', 0),
