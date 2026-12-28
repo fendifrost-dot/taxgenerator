@@ -10,7 +10,7 @@ from .config import (
 from .forms import (generate_packet, generate_amendment_packet,
                     generate_il_amendment_packet)
 
-PACKET_YEARS = (2024, 2025)
+PACKET_YEARS = (2023, 2024, 2025)
 SUPPORTED_YEARS = (2023, 2024, 2025)
 
 
@@ -23,7 +23,7 @@ def main(argv=None):
                         help='Path to client JSON config. In --amend mode this is '
                              'the CORRECTED (amended) config.')
     parser.add_argument('--year', required=True, type=int, choices=list(SUPPORTED_YEARS),
-                        help='Tax year (2023, 2024, or 2025). 2023 is draft-only.')
+                        help='Tax year (2023, 2024, or 2025).')
     parser.add_argument('--draft', action='store_true',
                         help='Load and report a draft client. Does not generate a '
                              'return packet, even when identity is complete.')

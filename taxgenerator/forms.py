@@ -94,6 +94,7 @@ def _build_d(computed):
         'partV_mailbox_il': _find_partv(sc, 'mailbox il'),
         'partV_domain':     _find_partv(sc, 'domain'),
         'partV_misc':       _find_partv(sc, 'misc'),
+        'partV_items':      sc.get('part_v_items', []) if sc else [],
         # Schedule SE / 8959
         'se_earn':       computed['se_earn'],
         'ss_tax':        computed['ss_tax'],
@@ -133,10 +134,9 @@ def generate_packet(cfg, year):
 
     from .config import require_complete_identity
     require_complete_identity(cfg)
-    if year not in (2024, 2025):
+    if year not in (2023, 2024, 2025):
         raise ValueError(
-            f"Packet generation is supported for 2024 and 2025 only (got {year}). "
-            "2023 IRS templates and fillers are not in this repo."
+            f"Packet generation is supported for 2023, 2024, and 2025 only (got {year})."
         )
     computed = compute_individual_return(cfg, year)
     d = _build_d(computed)
@@ -170,6 +170,26 @@ def generate_packet(cfg, year):
                 })
             finally:
                 _restore_identity_module('fill_1040_2025', saved_2025)
+        elif year == 2023:
+            from fill_1040_2023 import fill_1040_2023
+            pkt_1040 = fill_1040_2023({
+                'name_first': identity['TAXPAYER_FIRST'],
+                'name_last':  identity['TAXPAYER_LAST'],
+                'ssn':        identity['TAXPAYER_SSN'],
+                'address':    identity['HOME_ADDRESS'],
+                'city':       identity['HOME_CITY'],
+                'state':      identity['HOME_STATE'],
+                'zip':        identity['HOME_ZIP'],
+                'net_profit': d['net_profit'],
+                'half_se':    d['half_se'],
+                'agi':        d['agi'],
+                'std_ded':    d['std_ded'],
+                'taxable':    d['taxable'],
+                'fed_tax':    d['fed_tax'],
+                'sch2_total': d['sch2_total'],
+                'total_tax':  d['total_tax'],
+                'filing_status': cfg['filer']['filing_status'],
+            })
         else:
             pkt_1040 = fpp.fill_1040(d)
 

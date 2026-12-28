@@ -11,6 +11,6 @@ Or programmatic:
 
 Currently supports: federal Form 1040 + Schedules 1, 2, C, SE + Form 8959.
 Filing statuses: single, mfj, mfs, hoh, qss.
-Tax years: 2023 (draft load only), 2024, 2025.
+Tax years: 2023, 2024, 2025.
 """
 __version__ = '1.0.0'
