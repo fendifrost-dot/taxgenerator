@@ -14,6 +14,135 @@ export type Database = {
   }
   public: {
     Tables: {
+
+      clients: {
+        Row: {
+          city: string | null
+          control_center_client_id: string | null
+          created_at: string
+          date_of_birth: string | null
+          email: string | null
+          engagement_notes: string | null
+          filing_status: string | null
+          first_name: string
+          id: string
+          last_name: string
+          num_dependents: number | null
+          occupation: string | null
+          phone: string | null
+          preparer_id: string | null
+          referral_source: string | null
+          spouse_date_of_birth: string | null
+          spouse_first_name: string | null
+          spouse_last_name: string | null
+          spouse_occupation: string | null
+          spouse_ssn_last4: string | null
+          ssn_last4: string | null
+          state: string | null
+          street_address: string | null
+          updated_at: string
+          zip: string | null
+        }
+        Insert: {
+          city?: string | null
+          control_center_client_id?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          email?: string | null
+          engagement_notes?: string | null
+          filing_status?: string | null
+          first_name: string
+          id?: string
+          last_name: string
+          num_dependents?: number | null
+          occupation?: string | null
+          phone?: string | null
+          preparer_id?: string | null
+          referral_source?: string | null
+          spouse_date_of_birth?: string | null
+          spouse_first_name?: string | null
+          spouse_last_name?: string | null
+          spouse_occupation?: string | null
+          spouse_ssn_last4?: string | null
+          ssn_last4?: string | null
+          state?: string | null
+          street_address?: string | null
+          updated_at?: string
+          zip?: string | null
+        }
+        Update: {
+          city?: string | null
+          control_center_client_id?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          email?: string | null
+          engagement_notes?: string | null
+          filing_status?: string | null
+          first_name?: string
+          id?: string
+          last_name?: string
+          num_dependents?: number | null
+          occupation?: string | null
+          phone?: string | null
+          preparer_id?: string | null
+          referral_source?: string | null
+          spouse_date_of_birth?: string | null
+          spouse_first_name?: string | null
+          spouse_last_name?: string | null
+          spouse_occupation?: string | null
+          spouse_ssn_last4?: string | null
+          ssn_last4?: string | null
+          state?: string | null
+          street_address?: string | null
+          updated_at?: string
+          zip?: string | null
+        }
+        Relationships: []
+      }
+      tax_returns: {
+        Row: {
+          client_id: string
+          created_at: string
+          id: string
+          optimization_questions: Json
+          optimization_responses: Json
+          status: string
+          tax_year: number
+          updated_at: string
+          workflow_state: Json
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          id?: string
+          optimization_questions?: Json
+          optimization_responses?: Json
+          status?: string
+          tax_year: number
+          updated_at?: string
+          workflow_state?: Json
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          id?: string
+          optimization_questions?: Json
+          optimization_responses?: Json
+          status?: string
+          tax_year?: number
+          updated_at?: string
+          workflow_state?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tax_returns_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       discrepancies: {
         Row: {
           created_at: string | null
@@ -30,6 +159,7 @@ export type Database = {
           source1_value: string | null
           source2: string | null
           source2_value: string | null
+          client_id: string
           tax_year: number
           type: string
         }
@@ -49,6 +179,7 @@ export type Database = {
           source1_value?: string | null
           source2?: string | null
           source2_value?: string | null
+          client_id: string
           tax_year: number
           type: string
         }
@@ -67,6 +198,7 @@ export type Database = {
           source1_value?: string | null
           source2?: string | null
           source2_value?: string | null
+          client_id?: string
           tax_year?: number
           type?: string
         }
@@ -80,6 +212,7 @@ export type Database = {
           file_name: string
           id: string
           source_reference: string | null
+          client_id: string
           tax_year: number
           type: string
           uploaded_at: string | null
@@ -95,6 +228,7 @@ export type Database = {
           file_name: string
           id?: string
           source_reference?: string | null
+          client_id: string
           tax_year: number
           type: string
           uploaded_at?: string | null
@@ -109,6 +243,7 @@ export type Database = {
           file_name?: string
           id?: string
           source_reference?: string | null
+          client_id?: string
           tax_year?: number
           type?: string
           uploaded_at?: string | null
@@ -124,6 +259,7 @@ export type Database = {
           created_at: string | null
           file_name: string
           id: string
+          client_id: string
           tax_year: number
           transaction_id: string
           type: string
@@ -135,6 +271,7 @@ export type Database = {
           created_at?: string | null
           file_name: string
           id?: string
+          client_id: string
           tax_year: number
           transaction_id: string
           type: string
@@ -145,6 +282,7 @@ export type Database = {
           created_at?: string | null
           file_name?: string
           id?: string
+          client_id?: string
           tax_year?: number
           transaction_id?: string
           type?: string
@@ -176,6 +314,7 @@ export type Database = {
           source_description: string | null
           source_document_id: string | null
           source_type: string
+          client_id: string
           tax_year: number
         }
         ComputedFields: never
@@ -194,6 +333,7 @@ export type Database = {
           source_description?: string | null
           source_document_id?: string | null
           source_type: string
+          client_id: string
           tax_year: number
         }
         Update: {
@@ -211,6 +351,7 @@ export type Database = {
           source_description?: string | null
           source_document_id?: string | null
           source_type?: string
+          client_id?: string
           tax_year?: number
         }
         Relationships: []
@@ -282,6 +423,7 @@ export type Database = {
           period_end: string | null
           period_start: string | null
           schedule_c_mapping: Json | null
+          client_id: string
           tax_year: number
           total_expenses: number | null
         }
@@ -297,6 +439,7 @@ export type Database = {
           period_end?: string | null
           period_start?: string | null
           schedule_c_mapping?: Json | null
+          client_id: string
           tax_year: number
           total_expenses?: number | null
         }
@@ -311,6 +454,7 @@ export type Database = {
           period_end?: string | null
           period_start?: string | null
           schedule_c_mapping?: Json | null
+          client_id?: string
           tax_year?: number
           total_expenses?: number | null
         }
@@ -368,6 +512,7 @@ export type Database = {
           locked_at: string | null
           status: string | null
           version: number | null
+          client_id: string
           year: number
         }
         ComputedFields: never
@@ -380,6 +525,7 @@ export type Database = {
           locked_at?: string | null
           status?: string | null
           version?: number | null
+          client_id: string
           year: number
         }
         Update: {
@@ -391,6 +537,7 @@ export type Database = {
           locked_at?: string | null
           status?: string | null
           version?: number | null
+          client_id?: string
           year?: number
         }
         Relationships: []
@@ -414,6 +561,7 @@ export type Database = {
           source_document_id: string | null
           state: string | null
           subcategory_id: string | null
+          client_id: string
           tax_year: number
         }
         ComputedFields: never
@@ -435,6 +583,7 @@ export type Database = {
           source_document_id?: string | null
           state?: string | null
           subcategory_id?: string | null
+          client_id: string
           tax_year: number
         }
         Update: {
@@ -455,6 +604,7 @@ export type Database = {
           source_document_id?: string | null
           state?: string | null
           subcategory_id?: string | null
+          client_id?: string
           tax_year?: number
         }
         Relationships: []
@@ -467,6 +617,7 @@ export type Database = {
           gates: Json | null
           id: string
           state_statuses: Json | null
+          client_id: string
           tax_year: number
           unresolved_counts: Json | null
           updated_at: string | null
@@ -479,6 +630,7 @@ export type Database = {
           gates?: Json | null
           id?: string
           state_statuses?: Json | null
+          client_id: string
           tax_year: number
           unresolved_counts?: Json | null
           updated_at?: string | null
@@ -490,6 +642,7 @@ export type Database = {
           gates?: Json | null
           id?: string
           state_statuses?: Json | null
+          client_id?: string
           tax_year?: number
           unresolved_counts?: Json | null
           updated_at?: string | null

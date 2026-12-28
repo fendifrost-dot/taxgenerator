@@ -1,0 +1,13 @@
+{
+  "client_id": "draft_example",
+  "display_name": "Draft client — identity incomplete",
+  "filer": {
+    "first_name": "Draft",
+    "last_name": "Example"
+  },
+  "years": {
+    "2023": {},
+    "2024": {},
+    "2025": {}
+  }
+}

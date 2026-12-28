@@ -19,6 +19,8 @@ import {
 import { useTaxYear } from './TaxYearContext';
 import { passesFederalAndFinalizationGates } from '@/lib/workflowGates';
 import { saveToStorage, loadFromStorage, STORAGE_KEYS } from '@/lib/persistence';
+import { useClient } from '@/contexts/ClientContext';
+import { LEGACY_CLIENT_ID, workflowStorageKey } from '@/lib/clientScope';
 
 interface PersistedWorkflowData {
   documents: Document[];
@@ -259,11 +261,35 @@ const INCOME_DOC_TYPES_REQUIRING_RECONCILIATION: Document['type'][] = [
   'payment_processor',
 ];
 
+function emptyWorkflow(): PersistedWorkflowData {
+  return {
+    documents: [],
+    blankForms: [],
+    transactions: [],
+    discrepancies: [],
+    incomeReconciliations: [],
+    evidence: [],
+    invoices: [],
+    customCategories: [],
+  };
+}
+
+function loadWorkflow(clientId: string | null): PersistedWorkflowData {
+  if (!clientId) return emptyWorkflow();
+  const scoped = loadFromStorage<PersistedWorkflowData>(workflowStorageKey(clientId));
+  if (scoped) return scoped;
+  if (clientId === LEGACY_CLIENT_ID) {
+    return loadFromStorage<PersistedWorkflowData>(STORAGE_KEYS.WORKFLOW) ?? emptyWorkflow();
+  }
+  return emptyWorkflow();
+}
+
 export function WorkflowProvider({ children }: { children: ReactNode }) {
   const { currentYear, yearConfig, isYearSelected } = useTaxYear();
+  const { selectedClientId } = useClient();
 
-  // ── Rehydrate from localStorage on first render ──────────────────────────
-  const persisted = loadFromStorage<PersistedWorkflowData>(STORAGE_KEYS.WORKFLOW);
+  // ── Rehydrate from the selected client's storage ─────────────────────────
+  const persisted = loadWorkflow(selectedClientId);
 
   const [documents, setDocuments] = useState<Document[]>(persisted?.documents ?? []);
   const [blankForms, setBlankForms] = useState<BlankForm[]>(persisted?.blankForms ?? []);
@@ -273,6 +299,7 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
   const [evidence, setEvidence] = useState<Evidence[]>(persisted?.evidence ?? []);
   const [invoices, setInvoices] = useState<Invoice[]>(persisted?.invoices ?? []);
   const [customCategories, setCustomCategories] = useState<ExpenseCategory[]>(persisted?.customCategories ?? []);
+  const [hydratedClientId, setHydratedClientId] = useState<string | null>(selectedClientId);
   const categories = useMemo(
     () => [...defaultCategories, ...customCategories],
     [customCategories]
@@ -282,9 +309,23 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
     setCustomCategories(prev => [...prev, category]);
   }, []);
 
-  // ── Persist workflow data whenever any array changes ─────────────────────
   useEffect(() => {
-    saveToStorage(STORAGE_KEYS.WORKFLOW, {
+    const next = loadWorkflow(selectedClientId);
+    setDocuments(next.documents ?? []);
+    setBlankForms(next.blankForms ?? []);
+    setTransactions(next.transactions ?? []);
+    setDiscrepancies(next.discrepancies ?? []);
+    setIncomeReconciliations(next.incomeReconciliations ?? []);
+    setEvidence(next.evidence ?? []);
+    setInvoices(next.invoices ?? []);
+    setCustomCategories(next.customCategories ?? []);
+    setHydratedClientId(selectedClientId);
+  }, [selectedClientId]);
+
+  // ── Persist workflow data for the selected client only ───────────────────
+  useEffect(() => {
+    if (!selectedClientId || hydratedClientId !== selectedClientId) return;
+    saveToStorage(workflowStorageKey(selectedClientId), {
       documents,
       blankForms,
       transactions,
@@ -294,7 +335,7 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
       invoices,
       customCategories,
     });
-  }, [documents, blankForms, transactions, discrepancies, incomeReconciliations, evidence, invoices, customCategories]);
+  }, [selectedClientId, hydratedClientId, documents, blankForms, transactions, discrepancies, incomeReconciliations, evidence, invoices, customCategories]);
 
   // Calculate required forms based on documents, transactions, and states
   const requiredForms = useMemo((): RequiredForm[] => {
@@ -495,9 +536,10 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
 
   // Document operations
   const addDocument = useCallback((doc: Document) => {
+    if (!selectedClientId) return;
     if (!assertYearMatch(doc.taxYear)) return;
-    setDocuments(prev => [...prev, doc]);
-  }, [assertYearMatch]);
+    setDocuments(prev => [...prev, { ...doc, clientId: selectedClientId }]);
+  }, [assertYearMatch, selectedClientId]);
   
   const removeDocument = useCallback((id: string) => {
     setDocuments(prev => prev.filter(d => d.id !== id));
@@ -509,15 +551,17 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
 
   // Blank form operations
   const addBlankForm = useCallback((form: BlankForm) => {
+    if (!selectedClientId) return;
     if (!assertYearMatch(form.taxYear)) return;
-    setBlankForms(prev => [...prev, form]);
-  }, [assertYearMatch]);
+    setBlankForms(prev => [...prev, { ...form, clientId: selectedClientId }]);
+  }, [assertYearMatch, selectedClientId]);
 
   // Transaction operations
   const addTransaction = useCallback((txn: Transaction) => {
+    if (!selectedClientId) return;
     if (!assertYearMatch(txn.taxYear)) return;
-    setTransactions(prev => [...prev, txn]);
-  }, [assertYearMatch]);
+    setTransactions(prev => [...prev, { ...txn, clientId: selectedClientId }]);
+  }, [assertYearMatch, selectedClientId]);
   
   const updateTransaction = useCallback((id: string, updates: Partial<Transaction>) => {
     setTransactions(prev => prev.map(t => t.id === id ? { ...t, ...updates } : t));
@@ -525,9 +569,10 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
 
   // Discrepancy operations
   const addDiscrepancy = useCallback((disc: Discrepancy) => {
+    if (!selectedClientId) return;
     if (!assertYearMatch(disc.taxYear)) return;
-    setDiscrepancies(prev => [...prev, disc]);
-  }, [assertYearMatch]);
+    setDiscrepancies(prev => [...prev, { ...disc, clientId: selectedClientId }]);
+  }, [assertYearMatch, selectedClientId]);
   
   const resolveDiscrepancy = useCallback((
     id: string, 
@@ -543,9 +588,10 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
 
   // Income reconciliation operations
   const addReconciliation = useCallback((rec: IncomeReconciliation) => {
+    if (!selectedClientId) return;
     if (!assertYearMatch(rec.taxYear)) return;
-    setIncomeReconciliations(prev => [...prev, rec]);
-  }, [assertYearMatch]);
+    setIncomeReconciliations(prev => [...prev, { ...rec, clientId: selectedClientId }]);
+  }, [assertYearMatch, selectedClientId]);
   
   const updateReconciliation = useCallback((id: string, updates: Partial<IncomeReconciliation>) => {
     setIncomeReconciliations(prev => prev.map(r => r.id === id ? { ...r, ...updates } : r));
@@ -553,19 +599,21 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
 
   // Evidence operations
   const addEvidence = useCallback((ev: Evidence) => {
+    if (!selectedClientId) return;
     if (!assertYearMatch(ev.taxYear)) return;
-    setEvidence(prev => [...prev, ev]);
-  }, [assertYearMatch]);
+    setEvidence(prev => [...prev, { ...ev, clientId: selectedClientId }]);
+  }, [assertYearMatch, selectedClientId]);
 
   // Invoice operations
   const addInvoice = useCallback((inv: Invoice) => {
+    if (!selectedClientId) return;
     if (!assertYearMatch(inv.taxYear)) return;
     if (inv.type === 'memorialized') {
       const hasDepositLink = Boolean(inv.linkedDepositId?.trim() || inv.linkedTransactionId?.trim());
       if (!hasDepositLink || !inv.isPostPayment || !inv.disclosureText?.trim()) return;
     }
-    setInvoices(prev => [...prev, inv]);
-  }, [assertYearMatch]);
+    setInvoices(prev => [...prev, { ...inv, clientId: selectedClientId }]);
+  }, [assertYearMatch, selectedClientId]);
 
   // Gate checks
   const canGenerateFederalReturn = useMemo(() => {

@@ -24,6 +24,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Client, ClientFilingStatus } from '@/types/client';
 import { listClients, createClient } from '@/lib/clientStorage';
+import { useClient } from '@/contexts/ClientContext';
 
 interface Props {
   /** Called when user clicks a client row — navigate to detail */
@@ -31,6 +32,7 @@ interface Props {
 }
 
 export function ClientListPage({ onSelect }: Props) {
+  const { refreshClients } = useClient();
   const [clients,  setClients]  = useState<Client[]>([]);
   const [loading,  setLoading]  = useState(true);
   const [search,   setSearch]   = useState('');
@@ -98,6 +100,7 @@ export function ClientListPage({ onSelect }: Props) {
       setClients(prev => [client, ...prev].sort((a, b) =>
         a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName),
       ));
+      await refreshClients();
       setShowForm(false);
       resetForm();
     } catch (e) {

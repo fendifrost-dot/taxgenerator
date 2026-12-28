@@ -129,6 +129,7 @@ export interface StateConfig {
 // ===== DOCUMENTS =====
 export interface Document {
   id: string;
+  clientId?: string;
   type: DocumentType;
   fileName: string;
   uploadedAt: Date;
@@ -159,6 +160,7 @@ export interface ParsedDocumentData {
 // ===== BLANK FORMS =====
 export interface BlankForm {
   id: string;
+  clientId?: string;
   formType: FormType;
   formName: string;
   taxYear: TaxYear;
@@ -183,6 +185,7 @@ export interface RequiredForm {
 // ===== TRANSACTIONS =====
 export interface Transaction {
   id: string;
+  clientId?: string;
   date: Date;
   description: string;
   amount: number;
@@ -233,6 +236,7 @@ export interface ExpenseCategory {
 // ===== EVIDENCE =====
 export interface Evidence {
   id: string;
+  clientId?: string;
   transactionId: string;
   type: 'receipt' | 'invoice' | 'contract' | 'email' | 'screenshot' | 'other';
   fileName: string;
@@ -244,6 +248,7 @@ export interface Evidence {
 // ===== INVOICES =====
 export interface Invoice {
   id: string;
+  clientId?: string;
   type: InvoiceType;
   invoiceNumber: string;
   createdAt: Date;
@@ -269,6 +274,7 @@ export type ReconciliationMethod =
 
 export interface IncomeReconciliation {
   id: string;
+  clientId?: string;
   sourceType: '1099' | '1099_k' | 'capital_gains' | 'processor_summary' | 'bank_deposit';
   sourceDocumentId: string;
   sourceDescription: string;
@@ -291,6 +297,7 @@ export interface IncomeReconciliation {
 // ===== DISCREPANCIES =====
 export interface Discrepancy {
   id: string;
+  clientId?: string;
   type: 'name' | 'ssn' | 'address' | 'amount' | 'date' | 'missing_doc' | 'year_mismatch' | 'unmatched_deposit' | 'classification';
   severity: DiscrepancySeverity;
   description: string;

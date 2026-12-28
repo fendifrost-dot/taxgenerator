@@ -137,7 +137,12 @@ def compute_form_8959(se_earnings, w2_medicare_wages, filing_status):
 
 def compute_individual_return(cfg, year):
     """Top-level: compute every value needed to fill the federal packet."""
-    fs = cfg['filer']['filing_status']
+    fs = cfg['filer'].get('filing_status')
+    if not fs:
+        from .config import ConfigError
+        raise ConfigError(
+            "filing_status is unknown; refuse to compute rather than invent one"
+        )
     year_data = get_year_data(cfg, year)
     other_income = cfg.get('other_income', {})
     payments = cfg.get('payments', {})

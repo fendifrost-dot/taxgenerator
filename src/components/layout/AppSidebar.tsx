@@ -26,6 +26,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useTaxYear } from '@/contexts/TaxYearContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { useClient } from '@/contexts/ClientContext';
 import { isSupabaseConfigured } from '@/lib/supabaseClient';
 
 interface NavItem {
@@ -108,6 +109,7 @@ interface AppSidebarProps {
 
 export function AppSidebar({ currentPath, onNavigate }: AppSidebarProps) {
   const { currentYear, yearConfig } = useTaxYear();
+  const { clients, selectedClientId, setSelectedClientId } = useClient();
   const { user, signOut } = useAuth();
   const supabaseOn = isSupabaseConfigured();
 
@@ -124,6 +126,25 @@ export function AppSidebar({ currentPath, onNavigate }: AppSidebarProps) {
             <p className="text-xs text-sidebar-foreground/60">Personal Use Only</p>
           </div>
         </div>
+      </div>
+
+      {/* Active client */}
+      <div className="p-4 border-b border-sidebar-border">
+        <div className="text-xs text-sidebar-foreground/60 uppercase tracking-wider mb-1">
+          Active Client
+        </div>
+        <select
+          className="w-full bg-sidebar-accent text-sidebar-foreground text-sm rounded px-2 py-1.5"
+          value={selectedClientId ?? ''}
+          onChange={(e) => setSelectedClientId(e.target.value || null)}
+        >
+          <option value="">Select a client</option>
+          {clients.map((client) => (
+            <option key={client.id} value={client.id}>
+              {client.lastName}, {client.firstName}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Tax Year Display */}
@@ -167,7 +188,9 @@ export function AppSidebar({ currentPath, onNavigate }: AppSidebarProps) {
                 const isActive = currentPath === item.href;
                 // Amendments and filing center work without a current-year selection
                 const yearFreeRoutes = ['/', '/config', '/amendments', '/clients', '/preparer-settings'];
-                const isDisabled = !currentYear && !yearFreeRoutes.includes(item.href);
+                const clientFreeRoutes = ['/', '/clients', '/preparer-settings'];
+                const isDisabled = (!currentYear && !yearFreeRoutes.includes(item.href))
+                  || (!selectedClientId && !clientFreeRoutes.includes(item.href));
                 
                 return (
                   <li key={item.href}>
