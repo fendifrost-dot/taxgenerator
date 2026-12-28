@@ -83,6 +83,7 @@ def _build_d(computed):
         'depreciation':   expenses.get('L13_depreciation', 0),
         'insurance':      expenses.get('L15_insurance', 0),
         'legalProf':      expenses.get('L17_legal_professional', 0),
+        'office':         expenses.get('L18_office', 0),
         'rent':           expenses.get('L20b_rent_other', 0),
         'supplies':       expenses.get('L22_supplies', 0),
         'travel':         expenses.get('L24a_travel', 0),
@@ -147,6 +148,7 @@ def generate_packet(cfg, year):
     d['vehicle_no_personal_use'] = bool(year_sc.get('vehicle_no_personal_use'))
     d['filing_status'] = cfg['filer']['filing_status']
     d['digital_assets'] = cfg.get('digital_assets')
+    d['occupation'] = (cfg.get('filer') or {}).get('occupation') or ''
     d['business_miles'] = year_sc.get('business_miles')
     d['commuting_miles'] = year_sc.get('commuting_miles')
     d['other_miles'] = year_sc.get('other_miles')
@@ -181,6 +183,7 @@ def generate_packet(cfg, year):
                     'total_tax':  d['total_tax'],
                     'filing_status': cfg['filer']['filing_status'],
                     'digital_assets': cfg.get('digital_assets'),
+                    'occupation': identity.get('OCCUPATION') or '',
                 })
             finally:
                 _restore_identity_module('fill_1040_2025', saved_2025)
@@ -205,6 +208,7 @@ def generate_packet(cfg, year):
                 'total_tax':  d['total_tax'],
                 'filing_status': cfg['filer']['filing_status'],
                 'digital_assets': cfg.get('digital_assets'),
+                'occupation': identity.get('OCCUPATION') or '',
             })
         else:
             pkt_1040 = fpp.fill_1040(d)

@@ -63,6 +63,10 @@ def main(argv=None):
                         help='Other miles. Defaults to 0 under standard mileage.')
     parser.add_argument('--vehicle-placed-in-service', default=None,
                         help='Vehicle placed-in-service date MM/DD/YYYY. Left blank if omitted.')
+    parser.add_argument('--made-payments-requiring-1099', default=None, choices=['yes', 'no'],
+                        help='Schedule C line I. Left blank if omitted.')
+    parser.add_argument('--filed-required-1099s', default=None, choices=['yes', 'no'],
+                        help='Schedule C line J. Left blank if omitted or if line I is no.')
     parser.add_argument('--ssn-file', default=None,
                         help='Path outside the repository to a file containing the '
                              'full SSN for this generation only. The SSN is not logged.')
@@ -109,6 +113,16 @@ def main(argv=None):
             sc['other_miles'] = args.other_miles
         if args.vehicle_placed_in_service:
             sc['vehicle_placed_in_service'] = args.vehicle_placed_in_service
+        top_sc = cfg.setdefault('schedule_c', {})
+        if args.made_payments_requiring_1099:
+            sc['made_payments_requiring_1099'] = args.made_payments_requiring_1099
+            top_sc['made_payments_requiring_1099'] = args.made_payments_requiring_1099
+            if args.made_payments_requiring_1099 == 'no':
+                sc.pop('filed_required_1099s', None)
+                top_sc.pop('filed_required_1099s', None)
+        if args.filed_required_1099s and (args.made_payments_requiring_1099 or top_sc.get('made_payments_requiring_1099')) != 'no':
+            sc['filed_required_1099s'] = args.filed_required_1099s
+            top_sc['filed_required_1099s'] = args.filed_required_1099s
     if args.county:
         illinois = dict(cfg.get('illinois') or {})
         illinois['county'] = args.county
