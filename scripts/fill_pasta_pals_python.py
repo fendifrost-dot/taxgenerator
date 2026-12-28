@@ -1030,6 +1030,31 @@ def fill_1040sc(d):
             x = r[2] - len(txt) * 10 * 0.50 - 2
             page2.append((x, baseline_for(r, 10), txt, 10))
 
+    # Part IV. Mileage is written only when business miles are provided.
+    # A placed-in-service date is written only when stored; it is never invented.
+    if d.get('business_miles') is not None:
+        placed = d.get('vehicle_placed_in_service') or ''
+        date_leaves = ('f2_9_0', 'f2_10_0', 'f2_11_0')
+        parts = str(placed).split('/') if placed else []
+        if len(parts) == 3:
+            for leaf, piece in zip(date_leaves, parts):
+                fld = fields.get(leaf)
+                if fld:
+                    r = fld['rect']
+                    page2.append((r[0] + 2, baseline_for(r, 9), piece, 9))
+        mile_leaves = (
+            ('f2_12_0', d.get('business_miles')),
+            ('f2_13_0', 0 if d.get('commuting_miles') in (None, '') else d.get('commuting_miles')),
+            ('f2_14_0', 0 if d.get('other_miles') in (None, '') else d.get('other_miles')),
+        )
+        for leaf, miles in mile_leaves:
+            fld = fields.get(leaf)
+            if not fld:
+                continue
+            r = fld['rect']
+            txt = f"{int(miles):,}"
+            page2.append((r[2] - stringWidthH(txt, 9) - 2, baseline_for(r, 9), txt, 9))
+
     # Part IV line 45: stored 100% business vehicle use supports "No"
     # personal use. Other Part IV answers stay blank when not stored.
     if d.get('vehicle_no_personal_use') and d.get('car'):

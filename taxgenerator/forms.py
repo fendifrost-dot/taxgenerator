@@ -147,6 +147,11 @@ def generate_packet(cfg, year):
     d['vehicle_no_personal_use'] = bool(year_sc.get('vehicle_no_personal_use'))
     d['filing_status'] = cfg['filer']['filing_status']
     d['digital_assets'] = cfg.get('digital_assets')
+    d['business_miles'] = year_sc.get('business_miles')
+    d['commuting_miles'] = year_sc.get('commuting_miles')
+    d['other_miles'] = year_sc.get('other_miles')
+    d['vehicle_placed_in_service'] = year_sc.get('vehicle_placed_in_service')
+    d['vehicle_method'] = year_sc.get('vehicle_method')
 
     identity = _identity_from_config(cfg)
     saved = _set_identity(fpp, identity)
@@ -209,9 +214,14 @@ def generate_packet(cfg, year):
             fpp.fill_1040s1(d),
             fpp.fill_1040s2(d),
             fpp.fill_1040sc(d),
-            fpp.fill_1040sse(d),
-            fpp.fill_8959(d),
         ]
+        # A Schedule C loss has no self-employment tax. Do not attach a
+        # Schedule SE that would print the loss on lines 2 and 3.
+        if d.get('net_profit', 0) > 0:
+            parts.append(fpp.fill_1040sse(d))
+        # Form 8959 applies only when additional Medicare tax is due.
+        if d.get('addl_med', 0):
+            parts.append(fpp.fill_8959(d))
         if computed.get('f8995') and computed['f8995'].get('deduction'):
             from fill_8995 import fill_8995
             trade = ((cfg.get('schedule_c') or {}).get('principal_business')
