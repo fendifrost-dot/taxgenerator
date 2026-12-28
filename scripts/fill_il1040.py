@@ -106,6 +106,8 @@ IDENTITY = {
         'zip': 'ZIP or Postal Code',
         'filing': 'Filing status',
         'single': 'Single',
+        'birth': 'Year of birth',
+        'county': 'County, (Illinois only)',
     },
     2024: {
         'first': 'Your first name and initial',
@@ -118,6 +120,8 @@ IDENTITY = {
         'zip': 'ZIP or Postal Code',
         'filing': 'Filing status',
         'single': 'Single',
+        'birth': 'Year of birth',
+        'county': 'County, (Illinois only)',
     },
     2025: {
         'first': 'step1-A-firstnamemi',
@@ -130,6 +134,8 @@ IDENTITY = {
         'zip': 'step1-A-zip',
         'filing': 'filing_status',
         'single': 'single',
+        'birth': 'Step1-A-dob',
+        'county': 'step1-A-county',
     },
 }
 
@@ -202,6 +208,10 @@ def fill_il1040(model, identity):
     put(1, names['city'], identity['city'])
     put(1, names['state'], identity['state'])
     put(1, names['zip'], identity['zip'])
+    if identity.get('birth_year'):
+        put(1, names['birth'], identity['birth_year'])
+    if identity.get('county'):
+        put(1, names['county'], identity['county'])
     fs = identity.get('filing_status')
     if fs != 'single':
         raise ValueError(

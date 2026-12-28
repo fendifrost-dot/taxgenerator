@@ -45,6 +45,10 @@ def main(argv=None):
     parser.add_argument('--filename', default=None,
                         help='Output filename. Default: {client_id}_{year}_RETURN.pdf '
                              '(or {client_id}_{year}_1040X.pdf in --amend mode)')
+    parser.add_argument('--birth-year', default=None,
+                        help='Year of birth to print on Form IL-1040 for this generation.')
+    parser.add_argument('--county', default=None,
+                        help='Illinois county to print on Form IL-1040 for this generation.')
     parser.add_argument('--ssn-file', default=None,
                         help='Path outside the repository to a file containing the '
                              'full SSN for this generation only. The SSN is not logged.')
@@ -70,6 +74,13 @@ def main(argv=None):
     except Exception as e:
         print(f"Config error: could not load stored client ({e.__class__.__name__})", file=sys.stderr)
         return 2
+
+    if args.birth_year:
+        cfg.setdefault('filer', {})['birth_year'] = str(args.birth_year)
+    if args.county:
+        illinois = dict(cfg.get('illinois') or {})
+        illinois['county'] = args.county
+        cfg['illinois'] = illinois
 
     if not args.draft:
         try:
@@ -166,15 +177,21 @@ def _print_draft(cfg, year):
             print(f"  - {field}")
     else:
         print("Identity fields are present.")
-    print("QBI deduction not computed. Missing stored facts:")
-    for fact in (
-        "prior-year qualified business net loss carryforward",
-        "qualified REIT dividends and publicly traded partnership income",
-        "self-employed health insurance deduction",
-        "self-employed retirement plan contributions",
-        "agricultural or horticultural cooperative patronage",
-    ):
-        print(f"  - {fact}")
+    from .compute import compute_individual_return
+    if year in cfg.get('years', {}) and (cfg.get('filer') or {}).get('filing_status'):
+        qbi = compute_individual_return(cfg, year).get('f8995')
+        if qbi:
+            print("QBI deduction can be computed from Schedule C profit and half of SE tax.")
+            print("Absent optional Form 8995 inputs treated as zero:")
+            for fact in qbi.get('assumed_zero') or []:
+                print(f"  - {fact}")
+            print("Cooperative patronage is absent and treated as not a patron.")
+        else:
+            print("QBI deduction was not computed.")
+    if not (cfg.get('filer') or {}).get('birth_year'):
+        print("Illinois year of birth is not stored. Supply --birth-year to print it.")
+    if not ((cfg.get('illinois') or {}).get('county')):
+        print("Illinois county is not stored. Supply --county to print it.")
     unallocated = cfg.get('_unallocated_expenses') or []
     if unallocated:
         print("Expenses left unallocated (no stored treatment to deduct them):")

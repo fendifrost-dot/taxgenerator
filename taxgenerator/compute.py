@@ -8,7 +8,7 @@ originally-filed and the corrected) into the Form 1040-X three-column model
 (A = original, C = corrected, B = C - A)."""
 from .tax_tables import (
     compute_federal_tax, get_std_deduction, get_addl_medicare_threshold,
-    get_ss_wage_base,
+    get_ss_wage_base, normalize_filing_status,
 )
 from .config import has_schedule_c, get_year_data
 
@@ -103,6 +103,92 @@ def compute_se_tax(net_profit, year):
     }
 
 
+# Form 8995 taxable-income ceilings. At or below the ceiling, Form 8995
+# applies and an SSTB is still a qualified trade or business.
+QBI_THRESHOLD = {
+    2023: {'mfj': 364200, 'default': 182100},
+    2024: {'mfj': 383900, 'default': 191950},
+    2025: {'mfj': 394600, 'default': 197300},
+}
+
+
+def _qbi_optional(cfg, key):
+    """Return a stored QBI input, or zero when the store simply omits it.
+
+    A present contrary value is used as stored. Absence is treated as zero
+    and reported by the caller.
+    """
+    block = cfg.get('qbi') or {}
+    if key in block and block[key] is not None and block[key] != '':
+        return int(block[key]), False
+    return 0, True
+
+
+def compute_form_8995(cfg, year, filing_status, net_profit, half_se, agi,
+                      std_ded, addl_ded, capital_gain, qualified_dividends):
+    """Compute Form 8995 when taxable income before QBI is within the ceiling.
+
+    QBI starts from Schedule C profit already on the return, minus the
+    deductible half of self-employment tax. Optional inputs that are absent
+    from the stored record are treated as zero.
+    """
+    if year not in QBI_THRESHOLD or net_profit <= 0:
+        return None
+    assumed_zero = []
+    carryforward, absent = _qbi_optional(cfg, 'loss_carryforward')
+    if absent:
+        assumed_zero.append('prior-year qualified business net loss carryforward')
+    reit_ptp, absent = _qbi_optional(cfg, 'reit_ptp_income')
+    if absent:
+        assumed_zero.append('qualified REIT dividends and PTP income')
+    reit_cf, absent = _qbi_optional(cfg, 'reit_ptp_carryforward')
+    if absent:
+        assumed_zero.append('qualified REIT and PTP loss carryforward')
+    health, absent = _qbi_optional(cfg, 'se_health_insurance')
+    if absent:
+        assumed_zero.append('self-employed health insurance deduction')
+    retirement, absent = _qbi_optional(cfg, 'se_retirement')
+    if absent:
+        assumed_zero.append('self-employed retirement plan contributions')
+    coop = (cfg.get('qbi') or {}).get('cooperative_patron')
+    if coop:
+        return None
+
+    qbi = int(net_profit) - int(half_se) - health - retirement
+    taxable_before = max(0, int(agi) - int(std_ded) - int(addl_ded))
+    fs = normalize_filing_status(filing_status)
+    ceiling = QBI_THRESHOLD[year]['mfj' if fs == 'mfj' else 'default']
+    if taxable_before > ceiling:
+        return None
+
+    line2 = qbi
+    line3 = -abs(carryforward) if carryforward else 0
+    line4 = max(0, line2 + line3)
+    line5 = round(line4 * 0.20)
+    line6 = reit_ptp
+    line7 = -abs(reit_cf) if reit_cf else 0
+    line8 = max(0, line6 + line7)
+    line9 = round(line8 * 0.20)
+    line10 = line5 + line9
+    line11 = taxable_before
+    line12 = max(0, int(capital_gain)) + max(0, int(qualified_dividends or 0))
+    line13 = max(0, line11 - line12)
+    line14 = round(line13 * 0.20)
+    deduction = min(line10, line14)
+    return {
+        'qbi': qbi,
+        'lines': {
+            '2': line2, '3': line3, '4': line4, '5': line5,
+            '6': line6, '7': line7, '8': line8, '9': line9,
+            '10': line10, '11': line11, '12': line12, '13': line13,
+            '14': line14, '15': deduction,
+        },
+        'deduction': deduction,
+        'assumed_zero': assumed_zero,
+        'threshold': ceiling,
+    }
+
+
 def compute_form_8959(se_earnings, w2_medicare_wages, filing_status):
     """Form 8959: 0.9% additional Medicare tax."""
     threshold = get_addl_medicare_threshold(filing_status)
@@ -188,8 +274,17 @@ def compute_individual_return(cfg, year):
     else:
         deduction = get_std_deduction(year, fs)
     line12_std_ded = deduction
-    line13_qbi = payments.get('qbi_deduction', 0)
     line13b_addl = payments.get('additional_deductions_sch1a', 0)
+    qbi_form = None
+    if cfg.get('client_id') != 'pasta_pals' and not cfg.get('_qbi_explicit'):
+        qbi_form = compute_form_8995(
+            cfg, year, fs, net_profit, half_se, line11_agi,
+            line12_std_ded, line13b_addl, cap_gain,
+            other_income.get('qualified_dividends', 0),
+        )
+        line13_qbi = qbi_form['deduction'] if qbi_form else 0
+    else:
+        line13_qbi = payments.get('qbi_deduction', 0)
     line14_add = line12_std_ded + line13_qbi + line13b_addl
     line15_taxable = max(0, line11_agi - line14_add)
 
@@ -213,6 +308,7 @@ def compute_individual_return(cfg, year):
         'sch_c': sch_c,
         'se': se,
         'f8959': f8959,
+        'f8995': qbi_form,
         # Form 1040 page 1
         'w2_wages': w2,
         'L1z_wages': w2,

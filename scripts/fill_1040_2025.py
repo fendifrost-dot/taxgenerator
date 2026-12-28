@@ -335,8 +335,10 @@ def fill_1040_2025(d):
     # ── Page 2 Tax/Credits/Payments ──
     put_text('p2.L11b', fmt_money(d['agi']),        align='right', x_pad=2)
     put_text('p2.L12e', fmt_money(d['std_ded']),    align='right', x_pad=2)
-    # L13a = 0 QBI (skip), L13b = 0 (skip)
-    put_text('p2.L14',  fmt_money(d['std_ded']),    align='right', x_pad=2)  # 12e+13a+13b
+    if d.get('qbi'):
+        put_text('p2.L13a', fmt_money(d['qbi']), align='right', x_pad=2)
+    # L13b = 0 (skip)
+    put_text('p2.L14',  fmt_money(d['std_ded'] + (d.get('qbi') or 0)), align='right', x_pad=2)
     put_text('p2.L15',  fmt_money(d['taxable']),    align='right', x_pad=2)
     put_text('p2.L16',  fmt_money(d['fed_tax']),    align='right', x_pad=2)
     # L17 = 0 (Sch 2 L3 = AMT, none), skip

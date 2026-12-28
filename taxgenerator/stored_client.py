@@ -144,6 +144,15 @@ def config_from_stored(client, tax_return, year):
     if vehicle_rows_100 and not vehicle_rows_other:
         schedule_c['vehicle_no_personal_use'] = True
 
+    birth_year = None
+    dob = client.get('date_of_birth')
+    if dob:
+        birth_year = str(dob)[:4]
+    filer_block_birth = filer_block.get('birth_year')
+    if filer_block_birth:
+        birth_year = str(filer_block_birth)
+    county = filer_block.get('county') or (wf.get('illinois') or {}).get('county')
+
     cfg = {
         'client_id': str(client.get('id')),
         'display_name': f"{client.get('first_name', '')} {client.get('last_name', '')}".strip(),
@@ -153,6 +162,7 @@ def config_from_stored(client, tax_return, year):
             'ssn': None,
             'filing_status': filing_status,
             'occupation': client.get('occupation'),
+            'birth_year': birth_year,
         },
         'address': {
             'street': client.get('street_address'),
@@ -164,7 +174,7 @@ def config_from_stored(client, tax_return, year):
             'principal_business': client.get('occupation') or '',
         },
         'years': {int(year): {'schedule_c': schedule_c}},
-        'illinois': {'exemption_persons': 1},
+        'illinois': {'exemption_persons': 1, 'county': county},
         '_unallocated_expenses': unallocated,
         '_source': 'cc_tax_store',
     }

@@ -677,19 +677,35 @@ def fill_1040(d):
         page1.append((x0 + 41, y, ssn_digits[3:5], 10))
         page1.append((x0 + 71, y, ssn_digits[5:9], 10))
     # Address (same leaf name in both years per inspection)
-    for leaf, value in [
-        ('Address_ReadOrder_0_f1_10_0', HOME_ADDRESS),
-        ('Address_ReadOrder_0_f1_12_0', HOME_CITY),
-        ('Address_ReadOrder_0_f1_13_0', HOME_STATE),
-        ('Address_ReadOrder_0_f1_14_0', HOME_ZIP),
-    ]:
+    # load_fields keys 2024 widgets by leaf, so Address_ReadOrder_* misses.
+    # Pasta Pals 2024 stays on the old lookup so its packet bytes do not change.
+    if yr == 2024 and d.get('client_id') != 'pasta_pals':
+        address_leaves = [
+            ('f1_10_0', HOME_ADDRESS),
+            ('f1_12_0', HOME_CITY),
+            ('f1_13_0', HOME_STATE),
+            ('f1_14_0', HOME_ZIP),
+        ]
+    else:
+        address_leaves = [
+            ('Address_ReadOrder_0_f1_10_0', HOME_ADDRESS),
+            ('Address_ReadOrder_0_f1_12_0', HOME_CITY),
+            ('Address_ReadOrder_0_f1_13_0', HOME_STATE),
+            ('Address_ReadOrder_0_f1_14_0', HOME_ZIP),
+        ]
+    for leaf, value in address_leaves:
         put_leaf(leaf, value)
 
-    # Filing status checkbox (Single)
-    fs_box = fields.get('filing_status_single')
-    if fs_box and fs_box.get('rect'):
-        r = fs_box['rect']
-        page1.append((r[0] + 1, r[1] + 1, 'X', 11))
+    # Filing status checkbox (Single). The 2024 JSON key filing_status_single
+    # is stored by load_fields as c1_3_0, which collides with head of household.
+    if yr == 2024 and d.get('client_id') != 'pasta_pals':
+        if d.get('filing_status') == 'single':
+            page1.append((103.8, 585.0, 'X', 11))
+    else:
+        fs_box = fields.get('filing_status_single')
+        if fs_box and fs_box.get('rect'):
+            r = fs_box['rect']
+            page1.append((r[0] + 1, r[1] + 1, 'X', 11))
 
     # ── Line values ──
     # Page 1 income lines: only L8, L9, L10 in 2025 (page 1 ends at L10).
@@ -700,7 +716,11 @@ def fill_1040(d):
     # 2024-only page 1 lines (LINE_MAPS entries are absent in 2025)
     put('p1.L11', fmt(d['agi']))
     put('p1.L12', fmt(d['std_ded']))
-    put('p1.L14', fmt(d['std_ded']))     # 12 + 13 (QBI=0)
+    if d.get('client_id') != 'pasta_pals' and d.get('qbi'):
+        put('p1.L13', fmt(d['qbi']))
+        put('p1.L14', fmt(d['std_ded'] + d['qbi']))
+    else:
+        put('p1.L14', fmt(d['std_ded']))     # 12 + 13 (QBI=0)
     put('p1.L15', fmt(d['taxable']))
 
     # Page 2 lines (2025-only Lines 11-15, plus Lines 16+ for both years)

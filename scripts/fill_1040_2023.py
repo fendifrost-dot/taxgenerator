@@ -88,6 +88,7 @@ FIELD_MAP_2023 = {
     'p1.L10': 'p1.f1_54_0',
     'p1.L11': 'p1.f1_55_0',
     'p1.L12': 'p1.f1_56_0',
+    'p1.L13': 'p1.f1_57_0',
     'p1.L14': 'p1.f1_58_0',
     'p1.L15': 'p1.f1_59_0',
     'p2.L16': 'p2.f2_02_0',
@@ -201,7 +202,9 @@ def fill_1040_2023(d):
     put_text('p1.L10', fmt_money(d['half_se']), align='right', x_pad=2)
     put_text('p1.L11', fmt_money(d['agi']), align='right', x_pad=2)
     put_text('p1.L12', fmt_money(d['std_ded']), align='right', x_pad=2)
-    put_text('p1.L14', fmt_money(d['std_ded']), align='right', x_pad=2)
+    if d.get('qbi'):
+        put_text('p1.L13', fmt_money(d['qbi']), align='right', x_pad=2)
+    put_text('p1.L14', fmt_money(d['std_ded'] + (d.get('qbi') or 0)), align='right', x_pad=2)
     put_text('p1.L15', fmt_money(d['taxable']), align='right', x_pad=2)
 
     put_text('p2.L16', fmt_money(d['fed_tax']), align='right', x_pad=2)

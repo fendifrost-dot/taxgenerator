@@ -109,6 +109,7 @@ def _build_d(computed):
         'agi':           computed['agi'],
         'std_ded':       computed['std_ded'],
         'taxable':       computed['taxable'],
+        'qbi':           computed.get('L13a_qbi', 0),
         'fed_tax':       computed['fed_tax'],
         'sch2_total':    computed['sch2_total'],
         'total_tax':     computed['total_tax'],
@@ -144,6 +145,7 @@ def generate_packet(cfg, year):
     d['client_id'] = cfg.get('client_id')
     year_sc = (cfg.get('years') or {}).get(year, {}).get('schedule_c') or {}
     d['vehicle_no_personal_use'] = bool(year_sc.get('vehicle_no_personal_use'))
+    d['filing_status'] = cfg['filer']['filing_status']
 
     identity = _identity_from_config(cfg)
     saved = _set_identity(fpp, identity)
@@ -167,6 +169,7 @@ def generate_packet(cfg, year):
                     'agi':        d['agi'],
                     'std_ded':    d['std_ded'],
                     'taxable':    d['taxable'],
+                    'qbi':        d.get('qbi', 0),
                     'fed_tax':    d['fed_tax'],
                     'sch2_total': d['sch2_total'],
                     'total_tax':  d['total_tax'],
@@ -189,6 +192,7 @@ def generate_packet(cfg, year):
                 'agi':        d['agi'],
                 'std_ded':    d['std_ded'],
                 'taxable':    d['taxable'],
+                'qbi':        d.get('qbi', 0),
                 'fed_tax':    d['fed_tax'],
                 'sch2_total': d['sch2_total'],
                 'total_tax':  d['total_tax'],
@@ -205,6 +209,15 @@ def generate_packet(cfg, year):
             fpp.fill_1040sse(d),
             fpp.fill_8959(d),
         ]
+        if computed.get('f8995') and computed['f8995'].get('deduction'):
+            from fill_8995 import fill_8995
+            trade = ((cfg.get('schedule_c') or {}).get('principal_business')
+                     or identity['TAXPAYER_NAME'])
+            parts.append(fill_8995(year, computed['f8995'], {
+                'name': identity['TAXPAYER_NAME'],
+                'ssn': identity['TAXPAYER_SSN'],
+                'trade_name': trade,
+            }))
         merged = fpp.merge_pdfs(parts)
         return merged
     finally:
@@ -314,6 +327,8 @@ def generate_il1040_packet(cfg, year):
         'state': addr.get('state', ''),
         'zip': addr.get('zip', ''),
         'filing_status': filer['filing_status'],
+        'birth_year': filer.get('birth_year') or '',
+        'county': (cfg.get('illinois') or {}).get('county') or '',
     }
     return fill_il1040(model, identity)
 
