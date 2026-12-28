@@ -170,6 +170,28 @@ def config_from_stored(client, tax_return, year):
         if made_1099 == 'yes' and filed_1099:
             schedule_c['filed_required_1099s'] = filed_1099
 
+    header_sc = {}
+    business_code = _stored(wf, nested_sc, 'business_code')
+    if business_code not in (None, ''):
+        header_sc['naics_code'] = str(business_code).strip()
+    biz_address = _stored(wf, nested_sc, 'business_address_street')
+    if biz_address not in (None, ''):
+        header_sc['biz_address'] = str(biz_address).strip()
+    biz_csz = _stored(wf, nested_sc, 'business_address_city_state_zip')
+    if biz_csz not in (None, ''):
+        header_sc['biz_csz'] = str(biz_csz).strip()
+    at_risk = _bool(wf.get('all_investment_at_risk', nested_sc.get('all_investment_at_risk')))
+    if at_risk is not None:
+        header_sc['all_investment_at_risk'] = at_risk
+    for src_key in (
+        'another_vehicle_personal_use',
+        'vehicle_evidence',
+        'vehicle_evidence_written',
+    ):
+        answer = _yes_no(wf.get(src_key, nested_sc.get(src_key)))
+        if answer:
+            header_sc[src_key] = answer
+
     birth_year = None
     date_of_birth = None
     dob = client.get('date_of_birth')
@@ -210,6 +232,7 @@ def config_from_stored(client, tax_return, year):
             **({
                 'filed_required_1099s': schedule_c['filed_required_1099s']
             } if schedule_c.get('filed_required_1099s') else {}),
+            **header_sc,
         },
         'years': {int(year): {'schedule_c': schedule_c}},
         'illinois': {'exemption_persons': 1, 'county': county},
@@ -219,11 +242,30 @@ def config_from_stored(client, tax_return, year):
     return validate_config(cfg)
 
 
+def _stored(wf, nested_sc, key):
+    if key in wf:
+        return wf.get(key)
+    return nested_sc.get(key)
+
+
 def _yes_no(value):
     if value is None:
         return None
     text = str(value).strip().lower()
     return text if text in ('yes', 'no') else None
+
+
+def _bool(value):
+    if value is True or value is False:
+        return value
+    if value is None:
+        return None
+    text = str(value).strip().lower()
+    if text in ('true', 'yes', '1'):
+        return True
+    if text in ('false', 'no', '0'):
+        return False
+    return None
 
 
 def apply_generation_ssn(cfg, ssn_file=None):

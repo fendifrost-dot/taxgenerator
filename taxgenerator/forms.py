@@ -154,6 +154,11 @@ def generate_packet(cfg, year):
     d['other_miles'] = year_sc.get('other_miles')
     d['vehicle_placed_in_service'] = year_sc.get('vehicle_placed_in_service')
     d['vehicle_method'] = year_sc.get('vehicle_method')
+    top_sc = cfg.get('schedule_c') or {}
+    d['all_investment_at_risk'] = top_sc.get('all_investment_at_risk')
+    d['another_vehicle_personal_use'] = top_sc.get('another_vehicle_personal_use')
+    d['vehicle_evidence'] = top_sc.get('vehicle_evidence')
+    d['vehicle_evidence_written'] = top_sc.get('vehicle_evidence_written')
 
     identity = _identity_from_config(cfg)
     saved = _set_identity(fpp, identity)

@@ -958,6 +958,13 @@ def fill_1040sc(d):
     else:
         put('p1.L27b', fmt(d['partV_total']), align='right', x_pad=2)
 
+    def _check_leaf(leaf, draws):
+        fld = fields.get(leaf)
+        if not fld:
+            return
+        r = fld['rect']
+        draws.append((r[0] + 1, r[1] + 1, 'X', 11))
+
     # Totals
     put('p1.L28', fmt(d['total_expenses']), align='right', x_pad=2)
     put('p1.L29', fmt(d['net_profit']), align='right', x_pad=2)
@@ -972,6 +979,15 @@ def fill_1040sc(d):
             page1.append((r[2] - stringWidthH(txt, 10) - 2, baseline_for(r, 10), txt, 10))
     else:
         put('p1.L31', fmt(d['net_profit']), align='right', x_pad=2)
+
+    # Line 32 applies only when line 31 is a loss. Leave both boxes blank
+    # unless the at-risk answer is explicitly stored.
+    if d.get('net_profit', 0) < 0:
+        at_risk = d.get('all_investment_at_risk')
+        if at_risk is True:
+            _check_leaf('c1_7_0', page1)  # 32a all investment at risk
+        elif at_risk is False:
+            _check_leaf('c1_7_1', page1)  # 32b some investment not at risk
 
     # Page 2 Part V — itemized other expenses
     p2_partv = [(k, fld['rect']) for k, fld in fields.items()
@@ -1065,6 +1081,18 @@ def fill_1040sc(d):
     if d.get('vehicle_no_personal_use') and d.get('car'):
         no_box_y = 350.3 if yr == 2023 else 349.8
         page2.append((541.0, no_box_y + 1, 'X', 10))
+
+    def _check_yes_no(value, yes_leaf, no_leaf):
+        answer = str(value or '').strip().lower()
+        if answer == 'yes':
+            _check_leaf(yes_leaf, page2)
+        elif answer == 'no':
+            _check_leaf(no_leaf, page2)
+
+    # Lines 46, 47a, and 47b stay blank unless a yes/no answer is stored.
+    _check_yes_no(d.get('another_vehicle_personal_use'), 'c2_6_0', 'c2_6_1')
+    _check_yes_no(d.get('vehicle_evidence'), 'c2_7_0', 'c2_7_1')
+    _check_yes_no(d.get('vehicle_evidence_written'), 'c2_8_0', 'c2_8_1')
 
     overlays = {0: make_overlay(612, 792, page1)}
     if page2:
