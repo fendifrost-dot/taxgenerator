@@ -53,6 +53,7 @@ const Index = () => {
         <ClientDetailPage
           clientId={clientId}
           onBack={() => navigate('/clients')}
+          onOpenReturn={() => navigate('/')}
           onRunOptimizer={(returnId) => navigate(`/optimize/${returnId}`)}
         />
       );

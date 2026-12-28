@@ -18,6 +18,7 @@ function reviveDates(_key: string, value: unknown): unknown {
 export const STORAGE_KEYS = {
   TAX_YEAR:  'taxgen_year_v1',
   WORKFLOW:  'taxgen_workflow_v1',
+  SELECTED_CLIENT: 'taxgen_selected_client_v1',
 } as const;
 
 export function saveToStorage(key: string, data: unknown): void {

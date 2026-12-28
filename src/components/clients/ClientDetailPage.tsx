@@ -27,6 +27,8 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Client, ClientReturn, PortalToken } from '@/types/client';
 import { getClient, listReturns, getOrCreateReturn } from '@/lib/clientStorage';
+import { useClient } from '@/contexts/ClientContext';
+import { useTaxYear } from '@/contexts/TaxYearContext';
 import {
   createPortalToken, listActiveTokens, revokePortalToken, getPortalUrl,
 } from '@/lib/portalLinks';
@@ -51,6 +53,8 @@ interface Props {
 }
 
 export function ClientDetailPage({ clientId, onBack, onOpenReturn, onRunOptimizer }: Props) {
+  const { setSelectedClientId } = useClient();
+  const { setCurrentYear } = useTaxYear();
   const [client,       setClient]       = useState<Client | null>(null);
   const [returns,      setReturns]      = useState<ClientReturn[]>([]);
   const [loading,      setLoading]      = useState(true);
@@ -67,11 +71,12 @@ export function ClientDetailPage({ clientId, onBack, onOpenReturn, onRunOptimize
   const [selectedYear, setSelectedYear] = useState<string>(String(CURRENT_YEAR - 1));
 
   useEffect(() => {
+    setSelectedClientId(clientId);
     Promise.all([getClient(clientId), listReturns(clientId)])
       .then(([c, r]) => { setClient(c); setReturns(r); })
       .catch(() => setError('Failed to load client data.'))
       .finally(() => setLoading(false));
-  }, [clientId]);
+  }, [clientId, setSelectedClientId]);
 
   // Load active tokens when link dialog opens
   useEffect(() => {
@@ -219,7 +224,11 @@ export function ClientDetailPage({ clientId, onBack, onOpenReturn, onRunOptimize
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => onOpenReturn(clientId, ret.taxYear)}
+                        onClick={() => {
+                          setSelectedClientId(clientId);
+                          setCurrentYear(ret.taxYear);
+                          onOpenReturn(clientId, ret.taxYear);
+                        }}
                       >
                         Open Workflow
                         <ChevronRight className="w-4 h-4 ml-2" />

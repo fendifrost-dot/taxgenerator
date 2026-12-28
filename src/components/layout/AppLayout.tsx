@@ -3,6 +3,7 @@ import { AppSidebar } from './AppSidebar';
 import { WorkflowHeader } from './WorkflowHeader';
 import { TaxYearProvider } from '@/contexts/TaxYearContext';
 import { WorkflowProvider } from '@/contexts/WorkflowContext';
+import { ClientProvider } from '@/contexts/ClientContext';
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -12,6 +13,7 @@ interface AppLayoutProps {
 
 export function AppLayout({ children, currentPath, onNavigate }: AppLayoutProps) {
   return (
+    <ClientProvider>
     <TaxYearProvider>
       <WorkflowProvider>
         <div className="min-h-screen bg-background">
@@ -25,5 +27,6 @@ export function AppLayout({ children, currentPath, onNavigate }: AppLayoutProps)
         </div>
       </WorkflowProvider>
     </TaxYearProvider>
+    </ClientProvider>
   );
 }

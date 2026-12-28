@@ -124,6 +124,21 @@ export async function createClient(
       email:       input.email ?? null,
       phone:       input.phone ?? null,
       ssn_last4:   input.ssnLast4 ?? null,
+      date_of_birth: input.dateOfBirth ?? null,
+      filing_status: input.filingStatus ?? null,
+      num_dependents: input.numDependents ?? null,
+      occupation: input.occupation ?? null,
+      street_address: input.streetAddress ?? null,
+      city: input.city ?? null,
+      state: input.state ?? null,
+      zip: input.zip ?? null,
+      spouse_first_name: input.spouseFirstName ?? null,
+      spouse_last_name: input.spouseLastName ?? null,
+      spouse_ssn_last4: input.spouseSsnLast4 ?? null,
+      spouse_date_of_birth: input.spouseDateOfBirth ?? null,
+      spouse_occupation: input.spouseOccupation ?? null,
+      engagement_notes: input.engagementNotes ?? null,
+      referral_source: input.referralSource ?? null,
     });
     return rowToClient(row);
   }

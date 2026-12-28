@@ -131,6 +131,13 @@ def generate_packet(cfg, year):
     import fill_pasta_pals_python as fpp
     from .compute import compute_individual_return
 
+    from .config import require_complete_identity
+    require_complete_identity(cfg)
+    if year not in (2024, 2025):
+        raise ValueError(
+            f"Packet generation is supported for 2024 and 2025 only (got {year}). "
+            "2023 IRS templates and fillers are not in this repo."
+        )
     computed = compute_individual_return(cfg, year)
     d = _build_d(computed)
 

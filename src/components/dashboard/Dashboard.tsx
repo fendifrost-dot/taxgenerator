@@ -1,5 +1,6 @@
 import { useTaxYear } from '@/contexts/TaxYearContext';
 import { useWorkflow } from '@/contexts/WorkflowContext';
+import { useClient } from '@/contexts/ClientContext';
 import { TaxYearSelector } from '@/components/dashboard/TaxYearSelector';
 import { WorkflowStatusCard } from '@/components/dashboard/WorkflowStatusCard';
 import { SourceHierarchyCard } from '@/components/dashboard/SourceHierarchyCard';
@@ -21,6 +22,7 @@ import { Separator } from '@/components/ui/separator';
 
 export function Dashboard() {
   const { currentYear, isYearSelected, yearConfig } = useTaxYear();
+  const { selectedClient, selectedClientId } = useClient();
   const { workflowState, documents, transactions, discrepancies, evidence, incomeReconciliations } = useWorkflow();
 
   const yearDocs = documents.filter(d => d.taxYear === currentYear);
@@ -47,10 +49,29 @@ export function Dashboard() {
         </p>
       </div>
 
-      {/* Tax Year Selector - Always Visible */}
-      <TaxYearSelector />
+      {!selectedClientId && (
+        <Card className="border-2 border-dashed border-accent/50">
+          <CardHeader>
+            <CardTitle className="text-lg">Select a client</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">
+              Bookkeeping is stored per client. Choose a client in the sidebar or from Client List before opening a tax year.
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
-      {isYearSelected && (
+      {selectedClient && (
+        <p className="text-sm text-muted-foreground">
+          Working on {selectedClient.firstName} {selectedClient.lastName}. Records stay scoped to this client.
+        </p>
+      )}
+
+      {/* Tax Year Selector - Always Visible */}
+      {selectedClientId && <TaxYearSelector />}
+
+      {selectedClientId && isYearSelected && (
         <>
           {/* Core Principle Banner */}
           <Card className="bg-primary/5 border-primary/20">

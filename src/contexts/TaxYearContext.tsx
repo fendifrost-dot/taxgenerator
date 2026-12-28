@@ -2,6 +2,8 @@ import React, { createContext, useContext, useState, useCallback, useEffect, Rea
 import { TaxYear, TaxYearConfig, StateConfig, YearStatus, VersionSnapshot, WorkflowGates } from '@/types/tax';
 import { passesFederalAndFinalizationGates } from '@/lib/workflowGates';
 import { saveToStorage, loadFromStorage, STORAGE_KEYS } from '@/lib/persistence';
+import { taxYearStorageKey, LEGACY_CLIENT_ID } from '@/lib/clientScope';
+import { useClient } from '@/contexts/ClientContext';
 
 interface PersistedYearState {
   currentYear: TaxYear | null;
@@ -33,9 +35,19 @@ const generateAvailableYears = (): TaxYear[] => {
   return Array.from({ length: 7 }, (_, i) => currentYear - i);
 };
 
+function loadYearState(clientId: string | null): PersistedYearState | null {
+  if (!clientId) return null;
+  const scoped = loadFromStorage<PersistedYearState>(taxYearStorageKey(clientId));
+  if (scoped) return scoped;
+  if (clientId === LEGACY_CLIENT_ID) {
+    return loadFromStorage<PersistedYearState>(STORAGE_KEYS.TAX_YEAR);
+  }
+  return null;
+}
+
 export function TaxYearProvider({ children }: { children: ReactNode }) {
-  // ── Rehydrate from localStorage on first render ──────────────────────────
-  const persisted = loadFromStorage<PersistedYearState>(STORAGE_KEYS.TAX_YEAR);
+  const { selectedClientId } = useClient();
+  const persisted = loadYearState(selectedClientId);
 
   const [currentYear, setCurrentYearState] = useState<TaxYear | null>(
     persisted?.currentYear ?? null
@@ -43,12 +55,21 @@ export function TaxYearProvider({ children }: { children: ReactNode }) {
   const [yearConfig, setYearConfig] = useState<TaxYearConfig | null>(
     persisted?.yearConfig ?? null
   );
+  const [hydratedClientId, setHydratedClientId] = useState<string | null>(selectedClientId);
   const availableYears = generateAvailableYears();
+
+  useEffect(() => {
+    const next = loadYearState(selectedClientId);
+    setCurrentYearState(next?.currentYear ?? null);
+    setYearConfig(next?.yearConfig ?? null);
+    setHydratedClientId(selectedClientId);
+  }, [selectedClientId]);
 
   // ── Persist whenever year or config changes ───────────────────────────────
   useEffect(() => {
-    saveToStorage(STORAGE_KEYS.TAX_YEAR, { currentYear, yearConfig });
-  }, [currentYear, yearConfig]);
+    if (!selectedClientId || hydratedClientId !== selectedClientId) return;
+    saveToStorage(taxYearStorageKey(selectedClientId), { currentYear, yearConfig });
+  }, [currentYear, yearConfig, selectedClientId, hydratedClientId]);
 
   const setCurrentYear = useCallback((year: TaxYear) => {
     setCurrentYearState(year);

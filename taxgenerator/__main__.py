@@ -3,9 +3,15 @@ import sys
 import argparse
 from pathlib import Path
 
-from .config import load_client, ConfigError
+from .config import (
+    load_client, ConfigError, identity_complete, missing_identity_fields,
+    require_complete_identity,
+)
 from .forms import (generate_packet, generate_amendment_packet,
                     generate_il_amendment_packet)
+
+PACKET_YEARS = (2024, 2025)
+SUPPORTED_YEARS = (2023, 2024, 2025)
 
 
 def main(argv=None):
@@ -16,8 +22,11 @@ def main(argv=None):
     parser.add_argument('--client', required=True,
                         help='Path to client JSON config. In --amend mode this is '
                              'the CORRECTED (amended) config.')
-    parser.add_argument('--year', required=True, type=int, choices=[2024, 2025],
-                        help='Tax year (2024 or 2025)')
+    parser.add_argument('--year', required=True, type=int, choices=list(SUPPORTED_YEARS),
+                        help='Tax year (2023, 2024, or 2025). 2023 is draft-only.')
+    parser.add_argument('--draft', action='store_true',
+                        help='Load and report a draft client. Does not generate a '
+                             'return packet, even when identity is complete.')
     parser.add_argument('--amend', action='store_true',
                         help='Produce a Form 1040-X amendment packet instead of a '
                              'full return. Requires --original.')
@@ -36,6 +45,8 @@ def main(argv=None):
 
     if args.amend and not args.original:
         parser.error("--amend requires --original (path to the as-filed config)")
+    if args.draft and args.amend:
+        parser.error("--draft cannot be combined with --amend")
 
     try:
         cfg = load_client(args.client)
@@ -46,11 +57,21 @@ def main(argv=None):
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    if args.draft:
+        return _print_draft(cfg, args.year)
+
     if args.amend:
         try:
             original_cfg = load_client(args.original)
         except ConfigError as e:
             print(f"Config error (original): {e}", file=sys.stderr)
+            return 2
+
+        try:
+            require_complete_identity(cfg)
+            require_complete_identity(original_cfg)
+        except ConfigError as e:
+            print(f"Config error: {e}", file=sys.stderr)
             return 2
 
         form_label = 'IL-1040-X' if args.state == 'IL' else '1040-X'
@@ -75,8 +96,23 @@ def main(argv=None):
 
     print(f"Client: {cfg.get('display_name', cfg['client_id'])}")
     print(f"Filer: {cfg['filer']['first_name']} {cfg['filer']['last_name']}  "
-          f"(filing status: {cfg['filer']['filing_status']})")
+          f"(filing status: {cfg['filer'].get('filing_status') or 'unknown'})")
     print(f"Tax year: {args.year}")
+
+    if args.year not in PACKET_YEARS:
+        print(
+            f"Config error: tax year {args.year} has no packet filler or IRS "
+            f"templates in this repo. Use --draft to load the client without "
+            f"generating a return.",
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        require_complete_identity(cfg)
+    except ConfigError as e:
+        print(f"Config error: {e}", file=sys.stderr)
+        return 2
 
     pdf_bytes = generate_packet(cfg, args.year)
 
@@ -84,6 +120,30 @@ def main(argv=None):
     out_path = out_dir / fname
     out_path.write_bytes(pdf_bytes)
     print(f"\nWrote {out_path} ({len(pdf_bytes):,} bytes)")
+    return 0
+
+
+def _print_draft(cfg, year):
+    print(f"Draft client: {cfg.get('display_name', cfg['client_id'])}")
+    print(f"Filer: {cfg['filer']['first_name']} {cfg['filer']['last_name']}")
+    print(f"Tax year: {year}")
+    if year not in cfg['years']:
+        print(f"No year block for {year} in this config "
+              f"(available: {sorted(cfg['years'])})")
+    missing = missing_identity_fields(cfg)
+    if missing:
+        print("Identity still unknown (not invented):")
+        for field in missing:
+            print(f"  - {field}")
+    else:
+        print("Identity fields are present.")
+    if year not in PACKET_YEARS:
+        print(f"Packet generation is not available for {year}.")
+    elif not identity_complete(cfg):
+        print("Packet generation is blocked until identity is complete.")
+    else:
+        print("Re-run without --draft to generate a packet for this year.")
+    print("No return packet was written.")
     return 0
 
 

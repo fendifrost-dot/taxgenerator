@@ -1,18 +1,31 @@
 """Client config loader + validator. Reads JSON, normalizes fields, and
-returns a typed dict suitable for the rest of the pipeline."""
+returns a typed dict suitable for the rest of the pipeline.
+
+Draft configs may omit SSN, filing status, and address. Those fields stay
+unknown; they are never filled with invented values. Packet generation
+requires a complete identity."""
 import json
 from pathlib import Path
 
 from .tax_tables import normalize_filing_status, FILING_STATUSES
 
 
-REQUIRED_TOP_LEVEL = {'client_id', 'filer', 'address', 'years'}
-REQUIRED_FILER = {'first_name', 'last_name', 'ssn', 'filing_status'}
+REQUIRED_TOP_LEVEL = {'client_id', 'filer', 'years'}
+REQUIRED_FILER_DRAFT = {'first_name', 'last_name'}
+REQUIRED_FILER_IDENTITY = {'ssn', 'filing_status'}
 REQUIRED_ADDR = {'street', 'city', 'state', 'zip'}
 
 
 class ConfigError(ValueError):
     pass
+
+
+def _blank_to_none(value):
+    if value is None:
+        return None
+    if isinstance(value, str) and not value.strip():
+        return None
+    return value
 
 
 def load_client(path):
@@ -25,28 +38,72 @@ def load_client(path):
     return validate_config(cfg)
 
 
+def missing_identity_fields(cfg):
+    """Return identity fields that are still unknown. Does not invent values."""
+    missing = []
+    filer = cfg.get('filer') or {}
+    addr = cfg.get('address') or {}
+    for key in ('first_name', 'last_name', 'ssn', 'filing_status'):
+        if not _blank_to_none(filer.get(key)):
+            missing.append(f'filer.{key}')
+    for key in REQUIRED_ADDR:
+        if not _blank_to_none(addr.get(key)):
+            missing.append(f'address.{key}')
+    fs = filer.get('filing_status')
+    if fs in ('mfj', 'mfs') and not cfg.get('spouse'):
+        missing.append('spouse')
+    return missing
+
+
+def identity_complete(cfg):
+    return not missing_identity_fields(cfg)
+
+
+def require_complete_identity(cfg):
+    missing = missing_identity_fields(cfg)
+    if missing:
+        raise ConfigError(
+            "Cannot generate a return packet while identity is incomplete. "
+            f"Unknown fields: {', '.join(missing)}. "
+            "Load the client as a draft until those values are known."
+        )
+
+
 def validate_config(cfg):
-    """Validate a parsed config dict and normalize fields."""
+    """Validate a parsed config dict and normalize fields.
+
+    SSN, filing status, and address are optional so a draft can be loaded
+    before those values are known. Empty strings are treated as unknown.
+    """
     missing = REQUIRED_TOP_LEVEL - set(cfg.keys())
     if missing:
         raise ConfigError(f"Missing required top-level keys: {missing}")
 
     # Filer
-    filer = cfg.get('filer', {})
-    miss = REQUIRED_FILER - set(filer.keys())
+    filer = dict(cfg.get('filer') or {})
+    miss = REQUIRED_FILER_DRAFT - set(filer.keys())
     if miss:
         raise ConfigError(f"filer missing keys: {miss}")
-    filer['filing_status'] = normalize_filing_status(filer['filing_status'])
+    if not _blank_to_none(filer.get('first_name')) or not _blank_to_none(filer.get('last_name')):
+        raise ConfigError("filer first_name and last_name are required")
 
-    fs = filer['filing_status']
-    if fs in ('mfj', 'mfs') and not cfg.get('spouse'):
-        raise ConfigError(f"filing_status={fs!r} requires a spouse block")
+    filer['ssn'] = _blank_to_none(filer.get('ssn'))
+    raw_status = _blank_to_none(filer.get('filing_status'))
+    if raw_status:
+        filer['filing_status'] = normalize_filing_status(raw_status)
+        fs = filer['filing_status']
+        if fs in ('mfj', 'mfs') and not cfg.get('spouse'):
+            raise ConfigError(f"filing_status={fs!r} requires a spouse block")
+    else:
+        filer['filing_status'] = None
+    cfg['filer'] = filer
 
-    # Address
-    addr = cfg.get('address', {})
-    miss = REQUIRED_ADDR - set(addr.keys())
-    if miss:
-        raise ConfigError(f"address missing keys: {miss}")
+    # Address — optional on drafts; if any part is present, keep the rest unknown
+    addr = dict(cfg.get('address') or {})
+    for key in list(addr.keys()):
+        if isinstance(addr[key], str):
+            addr[key] = addr[key].strip()
+    cfg['address'] = addr
 
     # Years
     years = cfg.get('years', {})
