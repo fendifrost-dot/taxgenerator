@@ -140,6 +140,10 @@ def validate_config(cfg):
     for k, v in oi_defaults.items():
         cfg['other_income'].setdefault(k, v)
 
+    # Remember an explicit QBI amount, including an explicit zero, so the
+    # automatic Form 8995 computation does not replace a stored figure.
+    cfg['_qbi_explicit'] = 'qbi_deduction' in (cfg.get('payments') or {})
+
     # Defaults inside payments
     pay_defaults = {
         'federal_withholding': 0, 'estimated_payments': 0,
